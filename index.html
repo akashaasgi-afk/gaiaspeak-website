@@ -293,6 +293,8 @@ body{background:var(--obsidian);color:var(--text);font-family:'DM Sans',sans-ser
 .form-msg{margin-top:12px;font-size:13px;line-height:1.6;color:var(--gold-light);min-height:1.2em}.form-msg.bad{color:#ff8a8a}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
 @media(max-width:640px){.stage-note{margin:12px 16px 0}#supplier-list .st-row{grid-template-columns:1fr 1fr;row-gap:8px}#supplier-list .st-head{display:none}.oracle-logic{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+.coin{width:56px;height:56px;float:right;margin-left:12px}
+.addr{font-family:'DM Mono',monospace;font-size:12px;overflow-wrap:anywhere;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -361,11 +363,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <!-- ── PRICE CARDS ── -->
 <div class="price-row">
   <div class="price-card">
+    <img class="coin" src="gsg.svg" alt="GSG coin" width="56" height="56">
     <div class="price-metal">Gold · GSG Token</div>
     <div class="price-value" id="pc-gold">…</div>
     <div class="price-gram">planned price per gram, 5% fee included</div>
   </div>
   <div class="price-card silver">
+    <img class="coin" src="gss.svg" alt="GSS coin" width="56" height="56">
     <div class="price-metal">Silver · GSS Token</div>
     <div class="price-value" style="color:var(--silver-light)" id="pc-silver">…</div>
     <div class="price-gram">planned price per gram, 5% fee included</div>
@@ -392,6 +396,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div>
 
+<!-- ── ONE TOKEN, TWO WAYS ── -->
+<div class="section-divider" id="two-ways"></div>
+<div class="section-head"><div>
+  <div class="section-title">One token, <em>two ways</em></div>
+  <div class="section-sub">The choice is always yours, and nobody can make it for you.</div>
+</div></div>
+<div class="oracle-logic">
+  <div class="oracle-card">
+    <div class="oracle-card-title">1 · Keep it on the blockchain</div>
+    <div class="oracle-layer"><div class="layer-num">✓</div><div><div class="layer-text">Leave it in your wallet</div><div class="layer-sub">For a day or for ever. There is no date by which you must act.</div></div></div>
+    <div class="oracle-layer"><div class="layer-num">✓</div><div><div class="layer-text">Send it to anyone</div><div class="layer-sub">A gift or a sale between two people. GaiaSpeak takes nothing from a transfer. The network takes its small fee.</div></div></div>
+  </div>
+  <div class="oracle-card">
+    <div class="oracle-card-title">2 · Turn it into metal · Coming soon</div>
+    <div class="oracle-layer"><div class="layer-num">→</div><div><div class="layer-text">Ask for your grams</div><div class="layer-sub">Whole grams, sent to your address. The token is destroyed when the metal is shipped.</div></div></div>
+    <div class="oracle-layer"><div class="layer-num">?</div><div><div class="layer-text">Why not yet</div><div class="layer-sub">We first need a signed manufacturer. On that day we open delivery in the contract, and everyone can see it there. Once opened, it cannot be taken away.</div></div></div>
+  </div>
+</div>
+
+<!-- ── CONTRACTS ── -->
+<div class="oracle-logic" id="contracts" style="grid-template-columns:1fr">
+  <div class="oracle-card">
+    <div class="oracle-card-title">Where the contracts live · Polygon Amoy test network</div>
+    <div class="layer-sub" style="margin-bottom:10px">Test copies. The tokens there have no value and are not for sale.</div>
+    <div class="layer-text">Rules</div><a class="addr" href="https://amoy.polygonscan.com/address/0x3f2f03691bba0384d0fb578e02c46a5f4d8665ff" rel="noopener">0x3f2f03691bba0384d0fb578e02c46a5f4d8665ff</a>
+    <div class="layer-text" style="margin-top:8px">Gold, GSG</div><a class="addr" href="https://amoy.polygonscan.com/address/0x93d9954b172dfb379d172e5faca51acbddb023da" rel="noopener">0x93d9954b172dfb379d172e5faca51acbddb023da</a>
+    <div class="layer-text" style="margin-top:8px">Silver, GSS</div><a class="addr" href="https://amoy.polygonscan.com/address/0xb3f3fa866d7058c05c6aabb2e9b793de67c67b9a" rel="noopener">0xb3f3fa866d7058c05c6aabb2e9b793de67c67b9a</a>
+  </div>
+</div>
+
 <!-- ── SUPPLIERS ── -->
 <div class="section-divider" id="suppliers"></div>
 <div class="section-head">
@@ -404,10 +438,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <div class="oracle-logic">
   <div class="oracle-card">
-    <div class="oracle-card-title">What we ask of a supplier</div>
-    <div class="oracle-layer"><div class="layer-num">1</div><div><div class="layer-text">1 gram pieces, gold or silver</div><div class="layer-sub">Fine metal, our logo, sealed one by one. They can be made in advance.</div></div></div>
-    <div class="oracle-layer"><div class="layer-num">2</div><div><div class="layer-text">One order per kilogram</div><div class="layer-sub">We collect small orders until they reach 1 kg and place them with you together.</div></div></div>
-    <div class="oracle-layer"><div class="layer-num">3</div><div><div class="layer-text">Labelled and handed over at once</div><div class="layer-sub">You label each piece from our secure list and give the whole batch to an insured carrier.</div></div></div>
+    <div class="oracle-card-title">For suppliers: the whole job in 5 steps</div>
+    <div class="oracle-layer"><div class="layer-num">1</div><div><div class="layer-text">Register, once</div><div class="layer-sub">Fill in the form below. It is free. We check your papers and write back.</div></div></div>
+    <div class="oracle-layer"><div class="layer-num">2</div><div><div class="layer-text">Make the mould or die, once</div><div class="layer-sub">We send you the drawing of our coin: GSG for gold, GSS for silver, 1 gram each. You use the same one every time.</div></div></div>
+    <div class="oracle-layer"><div class="layer-num">3</div><div><div class="layer-text">Receive one order for 1 kg</div><div class="layer-sub">We collect the small orders for you. You never deal with single customers, and you need no crypto and no wallet.</div></div></div>
+    <div class="oracle-layer"><div class="layer-num">4</div><div><div class="layer-text">Make, seal and label</div><div class="layer-sub">1,000 pieces of 1 gram, sealed one by one. We give you the finished list of labels.</div></div></div>
+    <div class="oracle-layer"><div class="layer-num">5</div><div><div class="layer-text">Hand over one shipment</div><div class="layer-sub">The whole batch goes to one insured carrier. You are paid by bank transfer, on the terms in our contract.</div></div></div>
   </div>
   <div class="oracle-card">
     <div class="oracle-card-title">How delivery is planned for holders</div>
