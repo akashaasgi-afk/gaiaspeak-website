@@ -386,7 +386,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <label class="input-label" for="spend-amount">If you spent</label>
     <div class="input-row">
       <input class="input-field" id="spend-amount" type="number" min="0" value="1000" oninput="calcReceive()">
-      <div class="input-unit">POL</div>
+      <div class="input-unit">USDC</div>
     </div>
     <div class="you-receive">
       <div class="receive-label">You would receive</div>
@@ -622,7 +622,7 @@ function setTab(el,t){document.querySelectorAll('.buy-tab').forEach(x=>x.classLi
 function calcReceive(){
   const a=parseFloat($('spend-amount').value)||0;const o=$('receive-value');
   if(!live){o.textContent='Live price is not available now';return;}
-  const g=tab==='gold';o.textContent=(a*live.pol_usd/((g?live.gold_usd_g:live.silver_usd_g)*(1+live.markup))).toFixed(4)+(g?' GSG':' GSS')+' ('+usd(a*live.pol_usd)+')';
+  const g=tab==='gold';o.textContent=(a/((g?live.gold_usd_g:live.silver_usd_g)*(1+live.markup))).toFixed(4)+(g?' GSG':' GSS')+'';
 }
 async function connectWallet(){
   if(!window.ethereum){alert('To connect you need a wallet such as MetaMask in this browser.');return;}

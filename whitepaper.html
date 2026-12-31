@@ -592,7 +592,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
       Troy oz conversion: TROY_OZ_GRAMS_1E6 = 31,103,476 (31.103476 g/oz × 1e6)
     </div>
 
-    <p>Price is derived from the oracle consensus gold price (USD per troy ounce), converted to USD per gram using the constant <code>TROY_OZ_GRAMS_1E6</code>, then converted to POL using the Chainlink POL/USD feed (Polygon Mainnet: <code>0xAB594600376Ec9fD91F8e885dADF0CE036862dE0</code>). The gold price must also stay within 3% of the Chainlink XAU/USD feed (<code>0x0C466540B2ee1a31b441671eac0ca886e051E410</code>).</p>
+    <p>Price is derived from the oracle consensus gold price (USD per troy ounce), converted to USD per gram using the constant <code>TROY_OZ_GRAMS_1E6</code>, and 5% is added. Buyers pay in USDC, the digital dollar, so the money that must buy the metal does not lose value on the way. The contract refuses payment if USDC itself is worth less than 99 cents. Payment in POL exists in the code but is switched off. The gold price must also stay within 3% of the Chainlink XAU/USD feed (<code>0x0C466540B2ee1a31b441671eac0ca886e051E410</code>).</p>
 
     <p><strong>Purchase formula:</strong> <code>pricePerGram = (oracleGoldUSD / TROY_OZ_GRAMS_1E6) × 1e6</code><br>
     <code>costPOL = (gramsRequested × pricePerGram × (10000 + MARKUP_BPS)) / (polUsdPrice × 10000)</code></p>
@@ -615,7 +615,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
 
   <div class="subsec">
     <div class="subsec-title">3.3 — Token Supply Model</div>
-    <p>There is no fixed maximum supply. Tokens are minted on demand when a buyer sends POL. Tokens are burned when a batch of physical metal has been shipped. The circulating supply at any moment equals the total physical metal obligation held within the supplier network. This is a commodity-backed model, not a deflationary one — supply expands and contracts with demand, always anchored to physical backing.</p>
+    <p>The contract never allows more tokens than the grams of metal recorded in it, with a public proof for each record. A higher figure is announced on the blockchain 48 hours before it counts. Tokens are minted on demand when a buyer pays in USDC. Tokens are burned when a batch of physical metal has been shipped. The circulating supply at any moment equals the total physical metal obligation held within the supplier network. This is a commodity-backed model, not a deflationary one — supply expands and contracts with demand, always anchored to physical backing.</p>
 
     <p>A per-transaction maximum of <strong>10,000 grams</strong> prevents oracle manipulation through single massive purchases. Large institutional orders must be broken into multiple transactions or negotiated directly via OTC arrangement with the Architect.</p>
   </div>
@@ -737,12 +737,12 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
 
   <div class="subsec">
     <div class="subsec-title">5.1 — Access Control Model</div>
-    <p>The protocol uses a role-based model with minimal surface area. The Architect (founder wallet: <code>0x86e9A17e91Fa708ebBE31910B24Fc50aA8BC6694</code>) is the controller, the only address with administrative authority across all contracts. There are no guardians, no DAO, no governance token, and no multi-sig requirement in the base system. This is by design: the system is sovereign, not democratic. Security is achieved through the dead-man switch and stage lock, not through committee approval.</p>
+    <p>The protocol uses a role-based model with minimal surface area. The Architect (founder wallet: <code>0x86e9A17e91Fa708ebBE31910B24Fc50aA8BC6694</code>) is the controller, the only address with administrative authority across all contracts. There are no guardians, no DAO and no governance token. If control is ever moved to another address, the move is visible on the blockchain for 48 hours before it takes effect. This is by design: the system is sovereign, not democratic. Security is achieved through the dead-man switch and stage lock, not through committee approval.</p>
   </div>
 
   <div class="subsec">
     <div class="subsec-title">5.2 — Critical Security Patterns</div>
-    <p><strong>SEC-1 — Pull Payment (DoS Protection):</strong> All POL transfers use a pull payment pattern. If a transfer to any wallet fails (e.g., the recipient is a contract that rejects incoming ETH), the amount is stored in <code>pendingWithdrawals[recipient]</code> and a <code>PaymentHeld</code> event is emitted. The transaction never reverts. Recipients claim pending funds via <code>withdrawPending()</code>. This prevents any single malicious recipient wallet from causing a full system denial-of-service.</p>
+    <p><strong>SEC-1 — Pull Payment (DoS Protection):</strong> If payment in POL is ever switched on, POL transfers use a pull payment pattern. If a transfer to any wallet fails (e.g., the recipient is a contract that rejects incoming ETH), the amount is stored in <code>pendingWithdrawals[recipient]</code> and a <code>PaymentHeld</code> event is emitted. The transaction never reverts. Recipients claim pending funds via <code>withdrawPending()</code>. This prevents any single malicious recipient wallet from causing a full system denial-of-service.</p>
 
     <p><strong>SEC-2 — Buyer Protection:</strong> The buyer states the smallest amount of tokens he accepts. If the price moves and fewer would come, the purchase does not happen.</p>
 
@@ -909,7 +909,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
       </div>
       <div class="flow-row">
         <div class="flow-label">30 Days</div>
-        <div class="flow-content"><strong>LOCKDOWN MODE.</strong> If no heartbeat for 30 days, upgrades are frozen automatically. Only core buy/sell functions remain active. AI Core (Lilith) monitoring escalates.</div>
+        <div class="flow-content"><strong>LOCKDOWN MODE.</strong> If no heartbeat for 30 days, upgrades are frozen and new sales stop automatically. Tokens can still be sent and taken back. AI Core (Lilith) monitoring escalates.</div>
       </div>
       <div class="flow-row">
         <div class="flow-label">90 Days</div>
@@ -961,7 +961,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
 
   <div class="subsec">
     <div class="subsec-title">9.3 — Physical Delivery Process</div>
-    <p><strong>One token, two ways.</strong> A holder may keep the token on the blockchain for as long as he likes, or turn it into metal. The second way starts closed. It opens once, when a manufacturer is signed, and cannot be closed again, only paused in an emergency. The contracts also start with sales closed. At launch one symbolic GSG and one symbolic GSS are made for the founder. They were not paid for and are the only tokens ever made this way.</p>
+    <p><strong>One token, two ways.</strong> A holder may keep the token on the blockchain for as long as he likes, or turn it into metal. The second way starts closed. It opens once, when a manufacturer is signed, and nobody can close it again. An emergency pause stops new sales only, never delivery. The contracts also start with sales closed. At launch one symbolic GSG and one symbolic GSS are made for the founder. They were not paid for and are the only tokens ever made this way.</p>
     <p>A holder asks for delivery of whole grams. The tokens are held by the contract, not burned, and orders are collected until they reach 1 kg. Until then the holder can take the tokens back. At 1 kg the batch goes to the supplier, who labels each piece and hands all of them to an insured carrier. Only then are the tokens burned and the shipment reference written on the blockchain. If a batch is not shipped within 60 days, holders can take their tokens back. Names and addresses are never written on the blockchain.</p>
   </div>
 </div>
@@ -1037,7 +1037,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
 
   <div class="subsec">
     <div class="subsec-title">11.2 — Access & Pre-Order</div>
-    <p>The wristband is available for pre-order exclusively to GSG or GSS token holders. A reservation requires a 70% deposit of the final price, paid in GSG or GSS tokens only. The final price is announced after the manufacturer agreement is signed and is locked for all who reserved before the announcement. Pre-order holders receive: 20% discount on final price, 1 month free GaiaSpeak membership, and priority position in the production queue.</p>
+    <p><strong>Coming soon.</strong> Reservations are not open yet and nobody is asked for money now. When they open, they are planned for GSG and GSS holders only, with a 70% deposit of the final price, paid in GSG or GSS tokens. The final price is announced after the manufacturer agreement is signed and is locked for all who reserved before the announcement. Pre-order holders receive: 20% discount on final price, 1 month free GaiaSpeak membership, and priority position in the production queue.</p>
   </div>
 </div>
 
@@ -1062,7 +1062,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
       <tr><td>DoS via ETH Rejection</td><td>High</td><td>Pull payment pattern — failed transfers stored in pendingWithdrawals, never revert</td><td>Tested, audit pending</td></tr>
       <tr><td>Price Moves Before Purchase</td><td>Medium</td><td>The buyer sets the smallest amount he accepts</td><td>Tested, audit pending</td></tr>
       <tr><td>Unauthorized Stage Change</td><td>Medium</td><td>48-hour timelock on all stage transitions, controller only</td><td>Tested, audit pending</td></tr>
-      <tr><td>Upgrade Abuse</td><td>Medium</td><td>UUPS pattern — only the controller, until lockForever()</td><td>Tested, audit pending</td></tr>
+      <tr><td>Upgrade Abuse</td><td>Medium</td><td>Only the controller, until lockForever(). New code is published on chain 48 hours before it can be used, and nothing else can run with it</td><td>Tested, audit pending</td></tr>
       <tr><td>Legacy Mode Premature</td><td>Low</td><td>legacyWallet must be set before legacy mode is callable; address(0) check</td><td>Tested, audit pending</td></tr>
     </tbody>
   </table>
