@@ -426,6 +426,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div>
 
+<!-- ── PRICE ROBOT ── -->
+<div class="oracle-logic" id="robot" style="grid-template-columns:1fr">
+  <div class="oracle-card">
+    <div class="oracle-card-title">The price robot</div>
+    <div class="layer-sub" style="margin-bottom:10px">Every 15 minutes it reads the gold price from five places and compares them with Chainlink. It is practising: it only watches, and sends nothing to the blockchain yet.</div>
+    <div class="layer-text" id="robot-state" aria-live="polite">Loading…</div>
+    <div class="layer-sub" id="robot-sources" style="margin-top:8px"></div>
+  </div>
+</div>
+
 <!-- ── SUPPLIERS ── -->
 <div class="section-divider" id="suppliers"></div>
 <div class="section-head">
@@ -624,6 +634,14 @@ function calcReceive(){
   if(!live){o.textContent='Live price is not available now';return;}
   const g=tab==='gold';o.textContent=(a/((g?live.gold_usd_g:live.silver_usd_g)*(1+live.markup))).toFixed(4)+(g?' GSG':' GSS')+'';
 }
+async function loadRobot(){
+  const st=$('robot-state'),so=$('robot-sources');
+  try{const v=await(await fetch('https://fddjxrbatpgydoyifcmo.supabase.co/functions/v1/gaia-robot')).json();if(!v.ok||!v.last)throw 0;const l=v.last;
+    const old=Date.now()-Date.parse(l.at)>3.6e6;
+    st.textContent=old?'The robot has been silent for more than an hour.':(l.ok?'All in order. ':'Attention. '+(l.notes||[]).join('. ')+'. ')+'Gold '+usd(l.median)+' per ounce, checked at '+l.at.slice(11,16)+' UTC. Last 24 hours: '+v.day.good+' of '+v.day.checks+' checks in order.';
+    so.textContent=l.sources.map(x=>x.name+': '+(x.usd?usd(x.usd):'no answer')).join(' · ')+(l.chainlink.gold?' · Chainlink: '+usd(l.chainlink.gold.usd):'');
+  }catch(e){st.textContent='The robot cannot be reached now.';so.textContent='';}
+}
 async function connectWallet(){
   if(!window.ethereum){alert('To connect you need a wallet such as MetaMask in this browser.');return;}
   try{const a=(await window.ethereum.request({method:'eth_requestAccounts'}))[0];document.querySelector('.btn-connect').textContent=a.slice(0,6)+'…'+a.slice(-4);}catch(e){}
@@ -670,7 +688,7 @@ $('price-form').addEventListener('submit',async e=>{e.preventDefault();say('pric
     if(!r.ok)return say('price-msg',r.error,true);showSupplier(r.supplier);say('price-msg','Saved.');loadSuppliers();}catch(x){say('price-msg','No connection, please try again.',true);}});
 $('preorder-form').addEventListener('submit',async e=>{e.preventDefault();say('wb-msg','Sending…');
   try{const r=await fetch('https://formspree.io/f/xzebywry',{method:'POST',body:new FormData(e.target),headers:{Accept:'application/json'}});if(!r.ok)throw 0;e.target.reset();say('wb-msg','You are on the list. Nothing to pay.');}catch(x){say('wb-msg','It was not sent. Please write to info@gaiaspeakecosystem.com.',true);}});
-loadPrices();setInterval(loadPrices,60000);loadSuppliers();setInterval(loadSuppliers,60000);supplierArea();
+loadPrices();loadRobot();setInterval(loadRobot,300000);setInterval(loadPrices,60000);loadSuppliers();setInterval(loadSuppliers,60000);supplierArea();
 </script>
 </body>
 </html>
