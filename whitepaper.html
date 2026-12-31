@@ -431,6 +431,8 @@ strong { font-weight: 600; color: var(--fg); }
   .cover-meta-item { border-right: none; border-bottom: 1px solid var(--rule2); }
   .pct-label { min-width: 120px; font-size: 10px; }
 }
+code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
+@media(max-width:640px){.data-table{display:block;overflow-x:auto}.flow-row{grid-template-columns:1fr!important;display:block!important}}
 </style>
 </head>
 <body>
@@ -440,12 +442,14 @@ strong { font-weight: 600; color: var(--fg); }
      COVER
 ══════════════════════════════════════════════════ -->
 <div class="cover">
-  <p class="cover-eyebrow">Technical Whitepaper · Version 1.0 · September 2026</p>
+  <p class="cover-eyebrow">Technical Whitepaper · Version 1.1 · 31 December 2026</p>
   <h1 class="cover-title">
     GaiaSpeak
     <em>Protocol</em>
   </h1>
   <p class="cover-version">A Gold & Silver-Backed Decentralized Economic Ecosystem on Polygon Network</p>
+
+  <p class="cover-abstract"><strong>Status:</strong> testing stage. Nothing is on sale, no supplier is signed and the contracts have not been audited yet. The text below describes the design.</p>
 
   <p class="cover-abstract">
     GaiaSpeak Protocol introduces a fully autonomous, gold and silver-backed token system wherein each issued token represents exactly one gram of physical precious metal held by a verified supplier network. The system operates with zero reliance on central authorities, venture capital, or human governance committees — governed solely by smart contract logic, cryptographic oracle consensus, and a time-based succession automaton.
@@ -462,7 +466,7 @@ strong { font-weight: 600; color: var(--fg); }
     </div>
     <div class="cover-meta-item">
       <div class="cm-label">Blockchain</div>
-      <div class="cm-val gold">Polygon (MATIC)</div>
+      <div class="cm-val gold">Polygon (POL)</div>
     </div>
     <div class="cover-meta-item">
       <div class="cm-label">Token Standard</div>
@@ -588,15 +592,15 @@ strong { font-weight: 600; color: var(--fg); }
       Troy oz conversion: TROY_OZ_GRAMS_1E6 = 31,103,476 (31.103476 g/oz × 1e6)
     </div>
 
-    <p>Price is derived from the oracle consensus gold price (USD per troy ounce), converted to USD per gram using the constant <code>TROY_OZ_GRAMS_1E6</code>, then converted to MATIC using the Chainlink ETH/USD feed (Polygon Mainnet: <code>0xF9680D99D6C9589e2a93a78A04A279e509205945</code>).</p>
+    <p>Price is derived from the oracle consensus gold price (USD per troy ounce), converted to USD per gram using the constant <code>TROY_OZ_GRAMS_1E6</code>, then converted to POL using the Chainlink POL/USD feed (Polygon Mainnet: <code>0xAB594600376Ec9fD91F8e885dADF0CE036862dE0</code>). The gold price must also stay within 3% of the Chainlink XAU/USD feed (<code>0x0C466540B2ee1a31b441671eac0ca886e051E410</code>).</p>
 
     <p><strong>Purchase formula:</strong> <code>pricePerGram = (oracleGoldUSD / TROY_OZ_GRAMS_1E6) × 1e6</code><br>
-    <code>costMATIC = (gramsRequested × pricePerGram × (10000 + MARKUP_BPS)) / (maticUsdPrice × 10000)</code></p>
+    <code>costPOL = (gramsRequested × pricePerGram × (10000 + MARKUP_BPS)) / (polUsdPrice × 10000)</code></p>
   </div>
 
   <div class="subsec">
     <div class="subsec-title">3.2 — GaiaSpeak Silver (GSS)</div>
-    <p>Each GSS token represents exactly one gram of physical silver (Ag). Pricing uses the Chainlink XAG/USD feed (Polygon Mainnet: <code>0x379589227b15F1a12195D3f2d90bBc9F31f95235</code>). Architecture is identical to GSG with silver-specific oracle routing.</p>
+    <p>Each GSS token represents exactly one gram of physical silver (Ag). Pricing uses the Chainlink XAG/USD feed (Polygon Mainnet: <code>0x461c7B8D370a240DdB46B402748381C3210136b3</code>). Architecture is identical to GSG with silver-specific oracle routing.</p>
 
     <div class="spec-box">
       <div class="spec-head">GSS — Core Parameters</div>
@@ -604,14 +608,14 @@ strong { font-weight: 600; color: var(--fg); }
       Symbol: GSS<br>
       Decimals: 18<br>
       Backing: 1 GSS = 1 gram Ag (physical)<br>
-      Chainlink Feed: XAG/USD — 0x379589227b15F1a12195D3f2d90bBc9F31f95235<br>
+      Chainlink Feed: XAG/USD — 0x461c7B8D370a240DdB46B402748381C3210136b3<br>
       Markup: 5.00% (same as GSG)
     </div>
   </div>
 
   <div class="subsec">
     <div class="subsec-title">3.3 — Token Supply Model</div>
-    <p>There is no fixed maximum supply. Tokens are minted on demand when a buyer sends MATIC. Tokens are burned when a holder redeems for cash or requests physical delivery. The circulating supply at any moment equals the total physical metal obligation held within the supplier network. This is a commodity-backed model, not a deflationary one — supply expands and contracts with demand, always anchored to physical backing.</p>
+    <p>There is no fixed maximum supply. Tokens are minted on demand when a buyer sends POL. Tokens are burned when a batch of physical metal has been shipped. The circulating supply at any moment equals the total physical metal obligation held within the supplier network. This is a commodity-backed model, not a deflationary one — supply expands and contracts with demand, always anchored to physical backing.</p>
 
     <p>A per-transaction maximum of <strong>10,000 grams</strong> prevents oracle manipulation through single massive purchases. Large institutional orders must be broken into multiple transactions or negotiated directly via OTC arrangement with the Architect.</p>
   </div>
@@ -714,13 +718,13 @@ strong { font-weight: 600; color: var(--fg); }
         <td>GaiaSpeakToken (GSG)</td>
         <td>Gold token</td>
         <td>UUPS</td>
-        <td>mint(), burn(), redeemForCash()</td>
+        <td>buy(), requestDelivery(), cancelDelivery(), markShipped()</td>
       </tr>
       <tr>
         <td>GaiaSpeakSilverToken (GSS)</td>
         <td>Silver token</td>
         <td>UUPS</td>
-        <td>mint(), burn(), redeemForCash()</td>
+        <td>buy(), requestDelivery(), cancelDelivery(), markShipped()</td>
       </tr>
       <tr>
         <td>GaiaSpeakNFT</td>
@@ -733,18 +737,18 @@ strong { font-weight: 600; color: var(--fg); }
 
   <div class="subsec">
     <div class="subsec-title">5.1 — Access Control Model</div>
-    <p>The protocol uses a role-based model with minimal surface area. The Architect (founder wallet: <code>0x86e9A17e91Fa708ebBE31910B24Fc50aA8BC6694</code>) holds the <code>FOUNDER_ROLE</code>, which is the only role with administrative authority across all contracts. There are no guardians, no DAO, no governance token, and no multi-sig requirement in the base system. This is by design: the system is sovereign, not democratic. Security is achieved through the dead-man switch and stage lock, not through committee approval.</p>
+    <p>The protocol uses a role-based model with minimal surface area. The Architect (founder wallet: <code>0x86e9A17e91Fa708ebBE31910B24Fc50aA8BC6694</code>) is the controller, the only address with administrative authority across all contracts. There are no guardians, no DAO, no governance token, and no multi-sig requirement in the base system. This is by design: the system is sovereign, not democratic. Security is achieved through the dead-man switch and stage lock, not through committee approval.</p>
   </div>
 
   <div class="subsec">
     <div class="subsec-title">5.2 — Critical Security Patterns</div>
-    <p><strong>SEC-1 — Pull Payment (DoS Protection):</strong> All ETH/MATIC transfers use a pull payment pattern. If a transfer to any wallet fails (e.g., the recipient is a contract that rejects incoming ETH), the amount is stored in <code>pendingWithdrawals[recipient]</code> and a <code>ETHTransferFailed</code> event is emitted. The transaction never reverts. Recipients claim pending funds via <code>withdrawPending()</code>. This prevents any single malicious recipient wallet from causing a full system denial-of-service.</p>
+    <p><strong>SEC-1 — Pull Payment (DoS Protection):</strong> All POL transfers use a pull payment pattern. If a transfer to any wallet fails (e.g., the recipient is a contract that rejects incoming ETH), the amount is stored in <code>pendingWithdrawals[recipient]</code> and a <code>PaymentHeld</code> event is emitted. The transaction never reverts. Recipients claim pending funds via <code>withdrawPending()</code>. This prevents any single malicious recipient wallet from causing a full system denial-of-service.</p>
 
-    <p><strong>SEC-2 — Rate Limiting on Redemption:</strong> The <code>redeemForCash()</code> function carries a 60-second cooldown modifier per address in addition to reentrancy protection and flash loan detection. This prevents rapid-fire redemption attacks intended to exploit brief price discrepancies between oracle updates.</p>
+    <p><strong>SEC-2 — Buyer Protection:</strong> The buyer states the smallest amount of tokens he accepts. If the price moves and fewer would come, the purchase does not happen.</p>
 
-    <p><strong>SEC-3 — Flash Loan Detection:</strong> A <code>noFlashLoan</code> modifier rejects any caller whose ETH balance is zero, preventing flash loan-funded attack patterns that borrow capital, exploit the system, and return capital within a single transaction.</p>
+    <p><strong>SEC-3 — Price Anchor:</strong> The five price contracts are filled by one robot, so they count as one source. For this reason the gold price is also compared with Chainlink. If the two differ by more than 3%, buying stops.</p>
 
-    <p><strong>SEC-4 — 48-Hour Timelock on Critical Transitions:</strong> All stage upgrade functions (GREEN→YELLOW, YELLOW→GOLD, etc.) require a two-transaction pattern: first a <code>scheduleTransition()</code> call that starts a 48-hour timer, then an <code>executeTransition()</code> call after the timer expires. This prevents emergency or coerced transitions and gives the community 48 hours to observe any scheduled change.</p>
+    <p><strong>SEC-4 — 48-Hour Timelock on Critical Transitions:</strong> All stage upgrade functions (GREEN→YELLOW, YELLOW→GOLD, etc.) require a two-transaction pattern: first a <code>schedule()</code> call that starts a 48-hour timer, then an <code>advanceStage()</code> call after the timer expires. This prevents emergency or coerced transitions and gives the community 48 hours to observe any scheduled change.</p>
   </div>
 </div>
 
@@ -759,18 +763,18 @@ strong { font-weight: 600; color: var(--fg); }
 
   <div class="flow">
     <div class="flow-row">
-      <div class="flow-label">Spot Price (95%)</div>
+      <div class="flow-label">Spot Price (100 of every 105)</div>
       <div class="flow-content">Flows to <strong>goldReserveWallet</strong>. This wallet pays the physical supplier for the gold or silver backing the newly minted tokens. The Architect directs payments from this wallet to verified suppliers as orders are fulfilled.</div>
     </div>
     <div class="flow-row">
-      <div class="flow-label">Markup (5%)</div>
+      <div class="flow-label">Markup (5 of every 105)</div>
       <div class="flow-content">Flows to <strong>founderWallet</strong> (<code>0x86e9A17e91Fa708ebBE31910B24Fc50aA8BC6694</code>). The Architect directs this revenue toward ecosystem operations, new project development, team compensation, and infrastructure.</div>
     </div>
   </div>
 
   <div class="subsec">
     <div class="subsec-title">6.1 — The Architect as Price Intermediary</div>
-    <p>GaiaSpeak does not hold its own gold vault — at least not in the initial stages. The Architect functions as a price intermediary: suppliers offer gold at a discount to global spot (minimum 5% below spot), the Protocol sells to buyers at spot plus 5%. The spread between the supplier discount and the system markup is the net economic value created per transaction.</p>
+    <p>GaiaSpeak does not hold its own gold vault — at least not in the initial stages. The Architect functions as a price intermediary: the Protocol sells to buyers at spot plus 5%. The making of 1 gram pieces and their shipping cost more than this and are charged separately when delivery is ordered.</p>
 
     <p>As the ecosystem matures and the Gold Reserve accumulates, the long-term goal is for the reserve wallet to hold physical gold stock directly, removing supplier dependency for the most common transaction sizes. This is the transition to GOLD Stage.</p>
   </div>
@@ -825,7 +829,7 @@ strong { font-weight: 600; color: var(--fg); }
       </div>
       <div class="stage-body">
         <div class="stage-title-sm">Genesis — Foundation</div>
-        <div class="stage-desc-sm">Contracts deployed. First token purchasable. Oracle active. Supplier registration open. Wristband pre-order active. System operational at minimal scale.</div>
+        <div class="stage-desc-sm">Contracts deployed. First token purchasable. Oracle active. Supplier registration open. Wristband interest list open. System operational at minimal scale.</div>
       </div>
     </div>
     <div class="stage-card">
@@ -875,7 +879,7 @@ strong { font-weight: 600; color: var(--fg); }
       </div>
       <div class="stage-body">
         <div class="stage-title-sm">Full Autonomy — Permanent Lock</div>
-        <div class="stage-desc-sm">lockSystem() called. Upgrade proxy renounced. No further modifications possible by any party. The system is now governed solely by mathematics and gold.</div>
+        <div class="stage-desc-sm">lockForever() called. Upgrade proxy renounced. No further modifications possible by any party. The system is now governed solely by mathematics and gold.</div>
       </div>
     </div>
   </div>
@@ -905,11 +909,11 @@ strong { font-weight: 600; color: var(--fg); }
       </div>
       <div class="flow-row">
         <div class="flow-label">30 Days</div>
-        <div class="flow-content"><strong>LOCKDOWN MODE.</strong> If no heartbeat for 30 days, anyone can call <code>triggerDeadMan()</code>. Upgrades are frozen. Only core buy/sell functions remain active. AI Core (Lilith) monitoring escalates.</div>
+        <div class="flow-content"><strong>LOCKDOWN MODE.</strong> If no heartbeat for 30 days, upgrades are frozen automatically. Only core buy/sell functions remain active. AI Core (Lilith) monitoring escalates.</div>
       </div>
       <div class="flow-row">
         <div class="flow-label">90 Days</div>
-        <div class="flow-content"><strong>LEGACY MODE.</strong> If still no heartbeat at 90 days, anyone can call <code>activateLegacyMode()</code>. Control transfers automatically to the pre-configured <code>legacyWallet</code>. The system continues operating under new authority without any manual intervention.</div>
+        <div class="flow-content"><strong>LEGACY MODE.</strong> If still no heartbeat at 90 days, anyone can call <code>activateLegacy()</code>. Control transfers automatically to the pre-configured <code>legacyWallet</code>. The system continues operating under new authority without any manual intervention.</div>
       </div>
     </div>
   </div>
@@ -941,7 +945,7 @@ strong { font-weight: 600; color: var(--fg); }
       <tbody>
         <tr><td>Legal Registration</td><td>Legally registered entity in jurisdiction of operation, licensed to trade precious metals</td></tr>
         <tr><td>Price Submission</td><td>Must submit prices three times daily (morning / evening / night) via website portal</td></tr>
-        <tr><td>Discount Floor</td><td>Must offer minimum 5% below global spot price to be eligible for oracle selection</td></tr>
+        <tr><td>Price</td><td>Price per kg of 1 gram pieces, agreed with each supplier</td></tr>
         <tr><td>Minimum Stock</td><td>Must hold minimum 1 kg of gold or equivalent silver at all times during active status</td></tr>
         <tr><td>DHL Coverage</td><td>Must have access to a DHL hub within reasonable logistics distance for physical delivery</td></tr>
         <tr><td>Insurance</td><td>Metal must be insured during storage and transit</td></tr>
@@ -952,12 +956,12 @@ strong { font-weight: 600; color: var(--fg); }
 
   <div class="subsec">
     <div class="subsec-title">9.2 — Oracle Selection Logic</div>
-    <p>The oracle system selects the supplier offering the lowest price per kilogram in each 8-hour price window. Orders are routed to the oracle-selected supplier automatically. If the selected supplier cannot fulfill a specific order (out of stock, logistical constraint), the order escalates to the next-lowest-priced verified supplier. This creates genuine price competition and ensures buyers always receive the best available rate within the ecosystem.</p>
+    <p>The oracle system selects the supplier offering the lowest price per kilogram in each 8-hour price window. Orders are placed with that supplier by GaiaSpeak; automatic routing is planned. If the selected supplier cannot fulfill a specific order (out of stock, logistical constraint), the order escalates to the next-lowest-priced verified supplier. This creates genuine price competition and ensures buyers always receive the best available rate within the ecosystem.</p>
   </div>
 
   <div class="subsec">
     <div class="subsec-title">9.3 — Physical Delivery Process</div>
-    <p>Physical redemption is available to GSG and GSS holders. The process: holder initiates redemption through the app or website, specifying delivery address. The Protocol burns the corresponding tokens. The gold reserve wallet releases payment to the oracle-selected supplier. The supplier ships the specified gram weight (minimum 1 gram) via DHL to the buyer's address. Delivery confirmation is logged and associated with the original wallet address for audit purposes.</p>
+    <p>A holder asks for delivery of whole grams. The tokens are held by the contract, not burned, and orders are collected until they reach 1 kg. Until then the holder can take the tokens back. At 1 kg the batch goes to the supplier, who labels each piece and hands all of them to an insured carrier. Only then are the tokens burned and the shipment reference written on the blockchain. If a batch is not shipped within 60 days, holders can take their tokens back. Names and addresses are never written on the blockchain.</p>
   </div>
 </div>
 
@@ -1050,16 +1054,15 @@ strong { font-weight: 600; color: var(--fg); }
       <tr><th>Attack Vector</th><th>Severity</th><th>Mitigation</th><th>Status</th></tr>
     </thead>
     <tbody>
-      <tr><td>Reentrancy</td><td>Critical</td><td>OpenZeppelin ReentrancyGuard on all external value functions</td><td>✓ Secured</td></tr>
-      <tr><td>Oracle Manipulation</td><td>Critical</td><td>5-oracle consensus, 3-of-5 minimum, 2% tolerance, staleness check, MIN/MAX bounds</td><td>✓ Secured</td></tr>
-      <tr><td>Integer Overflow</td><td>High</td><td>Solidity 0.8.x native overflow protection on all arithmetic</td><td>✓ Secured</td></tr>
-      <tr><td>Access Control Bypass</td><td>High</td><td>OpenZeppelin AccessControl with FOUNDER_ROLE, no role escalation paths</td><td>✓ Secured</td></tr>
-      <tr><td>Flash Loan Attack</td><td>High</td><td>noFlashLoan modifier checks msg.sender balance > 0 at call time</td><td>✓ Secured</td></tr>
-      <tr><td>DoS via ETH Rejection</td><td>High</td><td>Pull payment pattern — failed transfers stored in pendingWithdrawals, never revert</td><td>✓ Secured</td></tr>
-      <tr><td>Front-Running on Redeem</td><td>Medium</td><td>rateLimited modifier — 60 second cooldown per address on redeemForCash</td><td>✓ Secured</td></tr>
-      <tr><td>Unauthorized Stage Change</td><td>Medium</td><td>48-hour timelock on all stage transitions, FOUNDER_ROLE required</td><td>✓ Secured</td></tr>
-      <tr><td>Upgrade Abuse</td><td>Medium</td><td>UUPS pattern — upgrade requires FOUNDER_ROLE; revoked permanently at WHITE Stage</td><td>✓ Secured</td></tr>
-      <tr><td>Legacy Mode Premature</td><td>Low</td><td>legacyWallet must be set before legacy mode is callable; address(0) check</td><td>✓ Secured</td></tr>
+      <tr><td>Reentrancy</td><td>Critical</td><td>OpenZeppelin ReentrancyGuard on all external value functions</td><td>Tested, audit pending</td></tr>
+      <tr><td>Oracle Manipulation</td><td>Critical</td><td>5-oracle consensus, 3-of-5 minimum, 2% tolerance, staleness check, 3% limit against Chainlink</td><td>Tested, audit pending</td></tr>
+      <tr><td>Integer Overflow</td><td>High</td><td>Solidity 0.8.x native overflow protection on all arithmetic</td><td>Tested, audit pending</td></tr>
+      <tr><td>Access Control Bypass</td><td>High</td><td>One controller address, handed over only in two steps</td><td>Tested, audit pending</td></tr>
+      <tr><td>DoS via ETH Rejection</td><td>High</td><td>Pull payment pattern — failed transfers stored in pendingWithdrawals, never revert</td><td>Tested, audit pending</td></tr>
+      <tr><td>Price Moves Before Purchase</td><td>Medium</td><td>The buyer sets the smallest amount he accepts</td><td>Tested, audit pending</td></tr>
+      <tr><td>Unauthorized Stage Change</td><td>Medium</td><td>48-hour timelock on all stage transitions, controller only</td><td>Tested, audit pending</td></tr>
+      <tr><td>Upgrade Abuse</td><td>Medium</td><td>UUPS pattern — only the controller, until lockForever()</td><td>Tested, audit pending</td></tr>
+      <tr><td>Legacy Mode Premature</td><td>Low</td><td>legacyWallet must be set before legacy mode is callable; address(0) check</td><td>Tested, audit pending</td></tr>
     </tbody>
   </table>
 
@@ -1082,11 +1085,11 @@ strong { font-weight: 600; color: var(--fg); }
     </thead>
     <tbody>
       <tr><td>Phase 0</td><td>Full contract test suite on Polygon Amoy testnet. Cerberus bot live on Cloudflare. Oracle consensus verified. All security patterns confirmed.</td><td>Amoy Testnet</td></tr>
-      <tr><td>Phase 1</td><td>GREEN Stage deployment to Polygon Mainnet. Website live. First GSG purchase. Supplier registration open. Wristband pre-order active.</td><td>Polygon Mainnet</td></tr>
+      <tr><td>Phase 1</td><td>GREEN Stage deployment to Polygon Mainnet. Website live. First GSG purchase. Supplier registration open. Wristband interest list open.</td><td>Polygon Mainnet</td></tr>
       <tr><td>Phase 2</td><td>YELLOW Stage. Full oracle network. Cross-chain bridge. Five verified suppliers minimum. Cerberus running continuously with alerts.</td><td>Polygon + Bridge</td></tr>
       <tr><td>Phase 3</td><td>GOLD Stage. NFT platform with Lilith live. Direct reserve stock. Physical delivery globally operational.</td><td>Polygon Mainnet</td></tr>
       <tr><td>Phase 4</td><td>BLUE Stage. Native mobile app. Institutional suppliers. Wristband production and delivery. Multi-language support.</td><td>Polygon + App</td></tr>
-      <tr><td>Phase 5</td><td>WHITE Stage. Final audit. Legacy wallet confirmed. lockSystem() called. Upgrade proxy renounced. System fully autonomous.</td><td>Permanent</td></tr>
+      <tr><td>Phase 5</td><td>WHITE Stage. Final audit. Legacy wallet confirmed. lockForever() called. Upgrade proxy renounced. System fully autonomous.</td><td>Permanent</td></tr>
     </tbody>
   </table>
 </div>
@@ -1104,7 +1107,7 @@ strong { font-weight: 600; color: var(--fg); }
     <div class="subsec-title">14.1 — Token Classification</div>
     <p>GSG and GSS tokens are designed as commodity-backed utility tokens, not as securities. Each token's value is derived directly and exclusively from the physical commodity it represents — one gram of gold or silver — not from the efforts of any management team or expectation of profit from a common enterprise. The 5% markup is a transaction fee for the service of price intermediation and physical backing, not a return on investment.</p>
 
-    <p><em>This section is informational and does not constitute legal advice. The legal classification of digital assets varies by jurisdiction and is subject to regulatory evolution. GaiaSpeak Ecosystem LLC obtains ongoing legal counsel regarding its operations and compliance obligations.</em></p>
+    <p><em>This section is informational and does not constitute legal advice. The legal classification of digital assets varies by jurisdiction and is subject to regulatory evolution. Legal advice will be taken before any sale.</em></p>
   </div>
 
   <div class="subsec">
