@@ -452,7 +452,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
   <p class="cover-abstract"><strong>Status:</strong> testing stage. Nothing is on sale, no supplier is signed and the contracts have not been audited yet. The text below describes the design.</p>
 
   <p class="cover-abstract">
-    GaiaSpeak Protocol introduces a fully autonomous, gold and silver-backed token system wherein each issued token represents exactly one gram of physical precious metal held by a verified supplier network. The system operates with zero reliance on central authorities, venture capital, or human governance committees — governed solely by smart contract logic, cryptographic oracle consensus, and a time-based succession automaton.
+    GaiaSpeak Protocol introduces a fully autonomous, gold and silver-backed token system in which one token stands for one gram of precious metal. Metal is bought when one kilogram is ordered; until then there is no metal behind the tokens, and the money for them is locked in a contract. The system operates with zero reliance on central authorities, venture capital, or human governance committees — governed solely by smart contract logic, cryptographic oracle consensus, and a time-based succession automaton.
   </p>
 
   <div class="cover-meta">
@@ -534,7 +534,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
   <span class="sec-num">Section 02</span>
   <h2 class="sec-title">The GaiaSpeak <em>Solution</em></h2>
 
-  <p>GaiaSpeak Protocol is a decentralized economic ecosystem deployed on the Polygon blockchain. It enables any individual, anywhere in the world, to purchase and hold tokens backed 1:1 by physical gold or silver. Each token represents exactly one gram of physical metal held by a verified supplier within the GaiaSpeak supply network.</p>
+  <p>GaiaSpeak Protocol is a decentralized economic ecosystem deployed on the Polygon blockchain. It enables any individual, anywhere in the world, to hold tokens that stand for grams of gold or silver. One token is one gram. The metal is bought when one kilogram is ordered, and its record is public on the blockchain.</p>
 
   <p>The system charges a single flat fee of <strong>5% above the live spot price</strong> at the moment of purchase. There are no management fees, no annual charges, no hidden costs. Spot price flows directly to the gold reserve, which compensates the supplier. The markup flows to the Architect's operational wallet, from which all ecosystem development, operations, and reinvestment is directed.</p>
 
@@ -543,7 +543,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
   <div class="flow">
     <div class="flow-row">
       <div class="flow-label">Token System</div>
-      <div class="flow-content">GSG (gold) and GSS (silver) ERC-20 tokens, each backed 1:1 by physical grams, minted on purchase, burned on redemption.</div>
+      <div class="flow-content">GSG (gold) and GSS (silver) ERC-20 tokens, one for each gram, minted on purchase, burned on redemption. The metal behind them is bought by the full kilogram.</div>
     </div>
     <div class="flow-row">
       <div class="flow-label">Oracle Network</div>
@@ -615,7 +615,7 @@ code,td,.spec-box,.flow-content{overflow-wrap:anywhere}
 
   <div class="subsec">
     <div class="subsec-title">3.3 — Token Supply Model</div>
-    <p>The contract never allows more tokens than the grams of metal recorded in it, with a public proof for each record. A higher figure is announced on the blockchain 48 hours before it counts. Tokens are minted on demand when a buyer pays in USDC. Tokens are burned when a batch of physical metal has been shipped. The circulating supply at any moment equals the total physical metal obligation held within the supplier network. This is a commodity-backed model, not a deflationary one — supply expands and contracts with demand, always anchored to physical backing.</p>
+    <p>In a normal sale the contract never allows more tokens than the grams of metal recorded in it, with a public proof for each record. A planned addition, not live yet: people order together until one kilogram is full. They get their tokens at once, while the money stays locked in a contract, and there is no metal behind those tokens until the kilogram is full, bought and recorded. A higher figure is announced on the blockchain 48 hours before it counts. Tokens are minted on demand when a buyer pays in USDC. Tokens are burned when a batch of physical metal has been shipped. The circulating supply at any moment equals the total physical metal obligation held within the supplier network. This is a commodity-backed model, not a deflationary one — supply expands and contracts with demand, always anchored to physical backing.</p>
 
     <p>A per-transaction maximum of <strong>10,000 grams</strong> prevents oracle manipulation through single massive purchases. Large institutional orders must be broken into multiple transactions or negotiated directly via OTC arrangement with the Architect.</p>
   </div>

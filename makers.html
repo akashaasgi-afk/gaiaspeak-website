@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Makers wanted: 1 gram gold and silver · GaiaSpeak</title>
+<meta name="description" content="GaiaSpeak is looking for mints and refiners that can make 1 gram pieces of gold and silver, 1 kg per order.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:#8B6914;
+  --obsidian:#0A0A0B;--deep:#111114;--surface:#16161A;--surface2:#1E1E24;--surface3:#26262E;
+  --border:rgba(201,168,76,0.18);--border2:rgba(255,255,255,0.07);
+  --text:#F0EDE8;--text-dim:#8A8578;--silver:#C0C0C8;--silver-light:#E0E0E8;
+  --green:#4CAF6C;--red:#E05252;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--obsidian);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+.wrapper{max-width:1200px;margin:0 auto;padding:40px 24px 80px;}
+
+/* ── NAV ── */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid var(--border);background:rgba(10,10,11,0.97);position:sticky;top:0;z-index:100;}
+.site-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);letter-spacing:0.05em;}
+.site-logo span{color:var(--text-dim);font-weight:300;font-size:13px;margin-left:6px;letter-spacing:0.1em;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:12px;color:var(--text-dim);text-decoration:none;letter-spacing:0.08em;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-connect{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:7px 16px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border-radius:4px;cursor:pointer;font-family:'DM Mono',monospace;transition:all 0.2s;}
+.btn-connect:hover{background:var(--gold);color:var(--obsidian);}
+.btn-app{background:var(--gold);border:none;color:var(--obsidian);padding:7px 16px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border-radius:4px;cursor:pointer;font-family:'DM Mono',monospace;font-weight:500;}
+
+/* ── HERO ── */
+.site-hero{padding:60px 32px 40px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.07) 0%,transparent 65%);}
+.hero-tag{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);font-family:'DM Mono',monospace;margin-bottom:14px;}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;line-height:1.1;color:var(--text);margin-bottom:10px;}
+.hero-h1 em{color:var(--gold);font-style:normal;font-weight:600;}
+.hero-sub{font-size:14px;color:var(--text-dim);letter-spacing:0.04em;margin-bottom:32px;}
+
+/* ── LIVE ORACLE TICKER ── */
+.oracle-bar{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 24px;display:flex;gap:40px;align-items:center;margin:0 32px 32px;flex-wrap:wrap;}
+.oracle-item{display:flex;align-items:center;gap:12px;}
+.oracle-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.oracle-metal{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.oracle-price{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--gold);}
+.oracle-price.silver{color:var(--silver-light);}
+.oracle-gram{font-size:10px;color:var(--text-dim);margin-left:4px;}
+.oracle-change{font-size:11px;color:var(--green);font-family:'DM Mono',monospace;}
+.oracle-meta{margin-left:auto;font-size:10px;color:var(--text-dim);font-family:'DM Mono',monospace;text-align:right;}
+.oracle-count{font-size:18px;font-family:'Cormorant Garamond',serif;color:var(--gold);}
+
+/* ── PRICE + BUY ── */
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 32px 24px;}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;position:relative;overflow:hidden;}
+.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.price-card.silver::before{background:linear-gradient(90deg,transparent,var(--silver),transparent);}
+.price-metal{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;margin-bottom:6px;}
+.price-value{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--gold);line-height:1;}
+.price-card.silver .price-value{color:var(--silver-light);}
+.price-gram{font-size:11px;color:var(--text-dim);margin-top:4px;}
+.price-change{font-size:11px;color:var(--green);font-family:'DM Mono',monospace;float:right;margin-top:-32px;}
+
+/* Buy panel */
+.buy-panel{margin:0 32px 32px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.buy-tabs{display:flex;border-bottom:1px solid var(--border);}
+.buy-tab{flex:1;padding:12px;text-align:center;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);cursor:pointer;font-family:'DM Mono',monospace;transition:all 0.2s;}
+.buy-tab.active{color:var(--gold);background:rgba(201,168,76,0.07);border-bottom:2px solid var(--gold);}
+.buy-body{padding:20px;}
+.input-label{font-size:10px;color:var(--text-dim);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;font-family:'DM Mono',monospace;}
+.input-row{display:flex;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;overflow:hidden;margin-bottom:14px;}
+.input-field{flex:1;background:transparent;border:none;padding:12px 14px;font-family:'DM Mono',monospace;font-size:18px;color:var(--text);outline:none;}
+.input-unit{padding:12px 14px;font-size:12px;color:var(--text-dim);font-family:'DM Mono',monospace;border-left:1px solid var(--border2);display:flex;align-items:center;}
+.you-receive{background:var(--surface2);border-radius:8px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+.receive-label{font-size:11px;color:var(--text-dim);letter-spacing:0.08em;}
+.receive-value{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:600;}
+.btn-buy{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:8px;color:var(--obsidian);font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s;}
+.btn-buy:hover{opacity:0.9;}
+
+/* ── SUPPLIER PORTAL ── */
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:40px 32px;}
+.section-head{padding:0 32px 24px;display:flex;align-items:flex-end;justify-content:space-between;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--text);}
+.section-title em{color:var(--gold);font-style:normal;}
+.section-sub{font-size:12px;color:var(--text-dim);margin-top:6px;max-width:500px;line-height:1.6;}
+.section-badge{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);border:1px solid rgba(76,175,108,0.3);padding:4px 12px;border-radius:4px;}
+
+/* Supplier tabs */
+.supplier-tabs{display:flex;gap:8px;padding:0 32px 20px;}
+.stab{padding:8px 20px;font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.12em;text-transform:uppercase;border-radius:4px;cursor:pointer;border:1px solid var(--border2);color:var(--text-dim);background:transparent;transition:all 0.2s;}
+.stab.active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.07);}
+
+/* Live suppliers table */
+.suppliers-table{margin:0 32px 24px;border:1px solid var(--border2);border-radius:12px;overflow:hidden;}
+.st-head{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1.2fr;padding:12px 20px;background:var(--surface2);border-bottom:1px solid var(--border2);}
+.st-head-cell{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.st-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1.2fr;padding:14px 20px;border-bottom:1px solid var(--border2);align-items:center;transition:background 0.2s;}
+.st-row:last-child{border-bottom:none;}
+.st-row:hover{background:var(--surface2);}
+.st-supplier{display:flex;align-items:center;gap:10px;}
+.st-avatar{width:32px;height:32px;border-radius:50%;background:var(--surface3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.st-name{font-size:13px;font-weight:500;}
+.st-country{font-size:10px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.st-cell{font-size:13px;font-family:'DM Mono',monospace;}
+.st-price{color:var(--gold);}
+.st-price.silver-price{color:var(--silver-light);}
+.st-status{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.1em;padding:3px 10px;border-radius:3px;}
+.st-status.verified{background:rgba(76,175,108,0.12);color:var(--green);border:1px solid rgba(76,175,108,0.25);}
+.st-status.pending{background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.2);}
+.st-orders{font-size:12px;color:var(--text-dim);}
+.oracle-winner{background:rgba(76,175,108,0.05);border-left:2px solid var(--green);}
+.oracle-tag{font-size:9px;font-family:'DM Mono',monospace;letter-spacing:0.1em;background:rgba(76,175,108,0.15);color:var(--green);padding:2px 7px;border-radius:3px;margin-left:6px;}
+
+/* Oracle logic panel */
+.oracle-logic{margin:0 32px 32px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.oracle-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+.oracle-card-title{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;margin-bottom:12px;}
+.oracle-layer{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border2);}
+.oracle-layer:last-child{border-bottom:none;}
+.layer-num{width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--obsidian);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.layer-num.s2{background:var(--surface3);color:var(--silver);}
+.layer-text{font-size:12px;color:var(--text);}
+.layer-sub{font-size:10px;color:var(--text-dim);}
+.margin-display{display:flex;align-items:center;justify-content:space-between;padding:10px 0;}
+.margin-label{font-size:11px;color:var(--text-dim);}
+.margin-value{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--gold);}
+
+/* Price windows */
+.price-windows{margin:0 32px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.pw-card{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:14px 16px;text-align:center;}
+.pw-time{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.15em;color:var(--text-dim);margin-bottom:6px;}
+.pw-active{width:8px;height:8px;border-radius:50%;background:var(--green);margin:0 auto 6px;animation:pulse 2s infinite;}
+.pw-inactive{width:8px;height:8px;border-radius:50%;background:var(--surface3);margin:0 auto 6px;}
+.pw-label{font-size:11px;color:var(--text);}
+
+/* Supplier Registration Form */
+.reg-form-wrap{margin:0 32px 32px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.reg-form-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.reg-form-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--text);}
+.reg-form-body{padding:24px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.form-input{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color 0.2s;}
+.form-input:focus{border-color:var(--gold);}
+.form-select{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;cursor:pointer;}
+.price-inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.price-input-wrap{position:relative;}
+.price-input-prefix{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-family:'DM Mono',monospace;font-size:12px;color:var(--text-dim);}
+.price-input-field{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:11px 14px 11px 28px;font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);outline:none;}
+.price-time-label{font-size:10px;color:var(--text-dim);font-family:'DM Mono',monospace;margin-top:4px;text-align:center;}
+.form-check{display:flex;align-items:flex-start;gap:10px;padding:12px 0;}
+.form-check input{margin-top:2px;accent-color:var(--gold);flex-shrink:0;}
+.form-check-label{font-size:12px;color:var(--text-dim);line-height:1.5;}
+.btn-submit{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:8px;color:var(--obsidian);font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;margin-top:8px;}
+.form-success{display:none;text-align:center;padding:32px;background:rgba(76,175,108,0.06);border:1px solid rgba(76,175,108,0.2);border-radius:8px;margin-top:16px;}
+.form-success-icon{font-size:40px;margin-bottom:12px;}
+.form-success-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--green);margin-bottom:8px;}
+.form-success-text{font-size:13px;color:var(--text-dim);line-height:1.6;}
+
+/* Waitlist counter */
+.waitlist-bar{margin:0 32px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;}
+.wl-left{display:flex;align-items:center;gap:10px;}
+.wl-icon{font-size:18px;}
+.wl-text{font-size:12px;color:var(--text-dim);}
+.wl-count{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);}
+.wl-right{font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+
+/* ── WRISTBAND PREORDER ── */
+.preorder-hero{margin:0 32px;background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:16px;padding:36px;position:relative;overflow:hidden;margin-bottom:24px;}
+.preorder-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(201,168,76,0.08),transparent);border-radius:50%;}
+.preorder-tag{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);font-family:'DM Mono',monospace;margin-bottom:12px;}
+.preorder-h{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--text);margin-bottom:8px;line-height:1.1;}
+.preorder-h em{color:var(--gold);font-style:normal;}
+.preorder-sub{font-size:13px;color:var(--text-dim);line-height:1.6;margin-bottom:24px;max-width:560px;}
+.preorder-benefits{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px;}
+.pb-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);}
+.pb-icon{color:var(--gold);}
+.preorder-price-note{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:14px 18px;display:inline-flex;align-items:center;gap:16px;}
+.ppn-label{font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.ppn-value{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);font-weight:600;}
+.ppn-note{font-size:11px;color:var(--text-dim);}
+
+/* Preorder form */
+.preorder-form-wrap{margin:0 32px 32px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start;}
+.po-form-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.po-form-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.po-form-icon{font-size:20px;}
+.po-form-title{font-size:16px;font-weight:500;}
+.po-form-body{padding:22px;}
+.po-requirement{background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.15);border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-dim);}
+.po-req-icon{font-size:16px;flex-shrink:0;}
+.po-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.po-stat{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:14px;text-align:center;}
+.po-stat-value{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--gold);}
+.po-stat-label{font-size:10px;color:var(--text-dim);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-top:4px;}
+.po-timeline{margin-top:16px;}
+.po-tl-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border2);}
+.po-tl-item:last-child{border-bottom:none;}
+.po-tl-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px;}
+.po-tl-dot.future{background:var(--surface3);}
+.po-tl-text{font-size:12px;color:var(--text);}
+.po-tl-sub{font-size:10px;color:var(--text-dim);margin-top:2px;}
+
+/* ── LOCKED BANNER ── */
+.locked-banner{margin:0 32px 24px;background:var(--surface2);border:1px dashed rgba(201,168,76,0.3);border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.locked-left{display:flex;align-items:center;gap:12px;}
+.locked-text strong{color:var(--gold);display:block;font-size:13px;margin-bottom:2px;}
+.locked-text{font-size:12px;color:var(--text-dim);}
+.btn-unlock{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border-radius:4px;cursor:pointer;font-family:'DM Mono',monospace;white-space:nowrap;}
+
+/* ── COMPARISON TABLE ── */
+.compare-section{padding:40px 32px 0;}
+.compare-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--text);text-align:center;margin-bottom:6px;}
+.compare-title em{color:var(--gold);font-style:normal;}
+.compare-sub{font-size:12px;color:var(--text-dim);text-align:center;margin-bottom:28px;letter-spacing:0.05em;}
+.compare-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;border:1px solid var(--border2);border-radius:12px;overflow:hidden;}
+.compare-col-head{padding:14px 20px;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-family:'DM Mono',monospace;border-bottom:1px solid var(--border2);background:var(--surface);}
+.compare-col-head.gold-head{color:var(--gold);}
+.compare-col-head.silver-head{color:var(--silver);}
+.compare-cell{padding:11px 20px;font-size:12px;border-bottom:1px solid var(--border2);border-right:1px solid var(--border2);display:flex;align-items:center;gap:8px;}
+.compare-cell:last-child{border-right:none;}
+.compare-cell.feature-name-cell{color:var(--text-dim);}
+.check{color:var(--green);font-size:13px;}
+.cross{color:#444;font-size:13px;}
+
+/* ── FUTURE FEATURES ── */
+.future-section{padding:40px 32px 0;}
+.future-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--text);margin-bottom:6px;text-align:center;}
+.future-title em{color:var(--gold);font-style:normal;}
+.future-sub{font-size:12px;color:var(--text-dim);text-align:center;margin-bottom:24px;}
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.future-card{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:18px;position:relative;overflow:hidden;}
+.future-card::after{content:'COMING SOON';position:absolute;top:10px;right:-20px;background:var(--surface3);color:var(--text-dim);font-size:8px;font-family:'DM Mono',monospace;letter-spacing:0.15em;padding:3px 28px;transform:rotate(35deg);}
+.future-icon{font-size:22px;margin-bottom:10px;}
+.future-name{font-size:13px;font-weight:500;margin-bottom:4px;}
+.future-desc{font-size:11px;color:var(--text-dim);line-height:1.5;}
+.future-phase{font-size:10px;font-family:'DM Mono',monospace;color:var(--gold);margin-top:8px;}
+
+/* ── FOOTER ── */
+.site-footer{padding:28px 32px 16px;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;margin-top:60px;flex-wrap:wrap;gap:16px;}
+.footer-powered{font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.footer-powered span{color:var(--gold);}
+.footer-links{display:flex;gap:20px;}
+.footer-link{font-size:11px;color:var(--text-dim);text-decoration:none;}
+.footer-contact{font-size:11px;color:var(--gold);font-family:'DM Mono',monospace;}
+
+@media(max-width:900px){
+  .price-row,.form-grid,.oracle-logic,.preorder-form-wrap,.future-grid{grid-template-columns:1fr;}
+  .price-windows{grid-template-columns:1fr;}
+  .compare-grid{grid-template-columns:1fr 1fr 1fr;}
+  .preorder-benefits{flex-direction:column;}
+  .po-stats{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+
+/* ── SUBSCRIBER GATE ── */
+.sub-gate{margin:0 32px 24px;background:var(--surface);border:1px solid rgba(201,168,76,0.3);border-radius:12px;padding:28px 32px;text-align:center;position:relative;overflow:hidden;}
+.sub-gate::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.sub-gate-icon{font-size:32px;margin-bottom:12px;}
+.sub-gate-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text);margin-bottom:6px;}
+.sub-gate-sub{font-size:12px;color:var(--text-dim);margin-bottom:20px;line-height:1.6;}
+.btn-sub-verify{background:var(--gold);border:none;color:var(--obsidian);padding:12px 28px;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;border-radius:6px;cursor:pointer;font-family:'DM Mono',monospace;font-weight:500;transition:opacity .2s;}
+.btn-sub-verify:hover{opacity:.85;}
+.sub-verified-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(76,175,108,0.1);border:1px solid rgba(76,175,108,0.3);border-radius:6px;padding:8px 16px;font-size:12px;color:var(--green);font-family:'DM Mono',monospace;margin-bottom:16px;}
+.form-gated{display:none;}
+.form-gated.unlocked{display:block;}
+
+/* ── VERIFICATION MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px 32px;max-width:440px;width:90%;position:relative;}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text-dim);font-size:20px;cursor:pointer;line-height:1;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--text);margin-bottom:6px;}
+.modal-sub{font-size:12px;color:var(--text-dim);margin-bottom:24px;line-height:1.6;}
+.modal-step{display:none;}
+.modal-step.active{display:block;}
+.modal-input{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:12px 14px;font-family:'DM Mono',monospace;font-size:15px;color:var(--text);outline:none;margin-bottom:14px;transition:border-color .2s;}
+.modal-input:focus{border-color:var(--gold);}
+.modal-code-hint{font-size:11px;color:var(--text-dim);margin-bottom:16px;font-family:'DM Mono',monospace;}
+.modal-code-hint span{color:var(--gold);}
+.btn-modal-primary{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:7px;color:var(--obsidian);font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;margin-bottom:10px;transition:opacity .2s;}
+.btn-modal-primary:hover{opacity:.9;}
+.btn-modal-secondary{width:100%;padding:10px;background:transparent;border:1px solid var(--border2);border-radius:7px;color:var(--text-dim);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer;}
+.modal-error{font-size:12px;color:var(--red);margin-bottom:12px;font-family:'DM Mono',monospace;display:none;}
+.modal-success-icon{font-size:48px;text-align:center;margin-bottom:14px;}
+.modal-success-text{font-size:13px;color:var(--text-dim);text-align:center;line-height:1.7;}
+.nav-sub-status{font-size:11px;font-family:'DM Mono',monospace;color:var(--text-dim);padding:4px 10px;border:1px solid var(--border2);border-radius:4px;cursor:pointer;}
+.nav-sub-status.verified{color:var(--green);border-color:rgba(76,175,108,0.3);}
+[hidden]{display:none!important}
+.stage-note{margin:16px 32px 0;padding:12px 18px;border:1px solid rgba(201,168,76,.45);border-radius:8px;background:rgba(201,168,76,.08);font-size:13px;line-height:1.6;color:var(--text)}
+.sup-empty{padding:26px 20px;text-align:center;font-size:14px;line-height:1.7;color:var(--text)}
+.form-msg{margin-top:12px;font-size:13px;line-height:1.6;color:var(--gold-light);min-height:1.2em}.form-msg.bad{color:#ff8a8a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+@media(max-width:640px){.stage-note{margin:12px 16px 0}#supplier-list .st-row{grid-template-columns:1fr 1fr;row-gap:8px}#supplier-list .st-head{display:none}.oracle-logic{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+.coin{width:56px;height:56px;float:right;margin-left:12px}
+.addr{font-family:'DM Mono',monospace;font-size:12px;overflow-wrap:anywhere;color:var(--gold)}
+</style></head><body>
+<nav class="site-nav"><div class="site-logo">GaiaSpeak</div></nav>
+<div class="wrapper" style="max-width:860px">
+<div class="hero"><div class="hero-h1"><em>Makers</em> wanted</div><div class="hero-sub">We are looking for mints and refiners that can make 1 gram pieces of gold and silver with our design. This page is for companies in the trade.</div></div>
+<video controls playsinline preload="none" poster="makers.jpg" style="display:block;width:100%;max-width:300px;margin:0 auto 28px;border-radius:14px" src="makers.mp4"></video>
+<div class="oracle-logic" style="grid-template-columns:1fr"><div class="oracle-card"><div class="oracle-card-title">The whole job in 5 steps</div><div class="oracle-layer"><div class="layer-num">1</div><div><div class="layer-text">Register, once</div><div class="layer-sub">Fill in the form below. It is free. We check your papers and write back.</div></div></div><div class="oracle-layer"><div class="layer-num">2</div><div><div class="layer-text">Make the mould or die, once</div><div class="layer-sub">We send you the drawing for gold and the drawing for silver, 1 gram each. You use the same ones every time.</div></div></div><div class="oracle-layer"><div class="layer-num">3</div><div><div class="layer-text">Receive one order for 1 kg</div><div class="layer-sub">We collect the small orders. You never deal with single customers.</div></div></div><div class="oracle-layer"><div class="layer-num">4</div><div><div class="layer-text">Make, seal and label</div><div class="layer-sub">1,000 pieces of 1 gram, sealed one by one. We give you the finished list of labels.</div></div></div><div class="oracle-layer"><div class="layer-num">5</div><div><div class="layer-text">Hand over one shipment</div><div class="layer-sub">The whole batch goes to one insured carrier. You are paid by bank transfer, on the terms in our contract.</div></div></div></div></div>
+<div class="reg-form-wrap" id="supplier-register">
+  <div class="reg-form-head"><div class="reg-form-title">Register as a Supplier</div><div class="section-badge">Free</div></div>
+  <div class="reg-form-body">
+    <form id="supplier-form" novalidate>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label" for="f-company">Company name *</label><input class="form-input" id="f-company" name="company" required maxlength="120" autocomplete="organization"></div>
+        <div class="form-group"><label class="form-label" for="f-country">Country *</label><input class="form-input" id="f-country" name="country" required maxlength="60" autocomplete="country-name"></div>
+        <div class="form-group"><label class="form-label" for="f-contact">Contact name *</label><input class="form-input" id="f-contact" name="contact_name" required maxlength="100" autocomplete="name"></div>
+        <div class="form-group"><label class="form-label" for="f-email">Email *</label><input class="form-input" id="f-email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
+        <div class="form-group"><label class="form-label" for="f-phone">Phone or WhatsApp</label><input class="form-input" id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="form-group"><label class="form-label" for="f-metals">Metal *</label><select class="form-select" id="f-metals" name="metals" required><option value="">Select…</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="both">Gold and silver</option></select></div>
+        <div class="form-group"><label class="form-label" for="f-min">Minimum order, grams *</label><input class="form-input" id="f-min" name="min_order_g" type="number" min="1" max="1000000" required placeholder="1000"></div>
+        <div class="form-group"><label class="form-label" for="f-lic">Licence or company registration no. *</label><input class="form-input" id="f-lic" name="licence" required maxlength="300"></div>
+        <div class="form-group full"><label class="form-label" for="f-ins">Insurance and certificates</label><input class="form-input" id="f-ins" name="insurance" maxlength="300" placeholder="For example LBMA, ISO 9001, transit insurance"></div>
+        <div class="form-group full">
+          <label class="form-check"><input type="checkbox" name="can_mint_1g"><span class="form-check-label">We can make 1 gram pieces</span></label>
+          <label class="form-check"><input type="checkbox" name="custom_logo"><span class="form-check-label">We can put a customer's logo on them</span></label>
+          <label class="form-check"><input type="checkbox" name="ships_to_customers"><span class="form-check-label">We can label and ship to individual addresses</span></label>
+        </div>
+        <div class="form-group full"><label class="form-label" for="f-notes">Anything else</label><textarea class="form-input" id="f-notes" name="notes" rows="3" maxlength="1500"></textarea></div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="website2" tabindex="-1" autocomplete="off"></div>
+        <div class="form-group full"><label class="form-check"><input type="checkbox" name="agree" required><span class="form-check-label">I may act for this company, it is registered to trade in precious metals, and GaiaSpeak may keep these details to check us and to answer. See <a href="legal.html" style="color:var(--gold)">Terms and privacy</a>. *</span></label></div>
+      </div>
+      <button type="submit" class="btn-submit" id="reg-btn">Register</button>
+      <div class="form-msg" id="reg-msg" role="status"></div>
+    </form>
+    <div class="form-success" id="supplier-success" tabindex="-1">
+      <div class="form-success-title">Registration received</div>
+      <div class="form-success-text">This is your private link. Save it now, it is shown only once. With it you see your status and enter your prices.<br><br>
+      <input class="form-input" id="private-link" readonly style="width:100%;font-size:12px" aria-label="Your private link"><br><br>
+      <button class="btn-submit" type="button" id="copy-link">Copy my link</button><br><br><a href="#" id="open-link" style="color:var(--gold)">Open my supplier page</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WRISTBAND ── -->
+<p class="layer-sub" style="text-align:center;margin-top:28px">GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, Wyoming, USA · info@gaiaspeakecosystem.com</p>
+</div>
+<script>
+const API='https://fddjxrbatpgydoyifcmo.supabase.co/functions/v1/gaia-suppliers';
+const $=id=>document.getElementById(id);
+async function post(b){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});return r.json();}
+function say(id,t,bad){const e=$(id);e.textContent=t;e.classList.toggle('bad',!!bad);}
+$('supplier-form').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,b={a:'register'};
+  for(const x of f.elements)if(x.name)b[x.name]=x.type==='checkbox'?x.checked:x.value;
+  const btn=$('reg-btn');btn.disabled=true;say('reg-msg','Sending…');
+  try{const r=await post(b);
+    if(!r.ok){say('reg-msg',r.error,true);}
+    else{say('reg-msg','');f.style.display='none';const l=location.origin+'/#supplier='+r.key;$('private-link').value=l;$('open-link').href=l;$('supplier-success').style.display='block';$('supplier-success').focus();
+      const n=new FormData();n.append('_subject','New GaiaSpeak supplier registration');n.append('company',b.company);n.append('country',b.country);n.append('email',b.email);n.append('message','Details are in the supplier table.');
+      if(!b.email.endsWith('@example.com'))fetch('https://formspree.io/f/xzebywry',{method:'POST',body:n,headers:{Accept:'application/json'}}).catch(()=>{});}
+  }catch(x){say('reg-msg','No connection. Nothing was sent, please try again.',true);}
+  btn.disabled=false;
+});
+$('copy-link').addEventListener('click',async()=>{const i=$('private-link');i.select();try{await navigator.clipboard.writeText(i.value);$('copy-link').textContent='Copied';}catch(e){document.execCommand('copy');}});
+</script></body></html>

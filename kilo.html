@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>The kilogram · GaiaSpeak</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:#8B6914;
+  --obsidian:#0A0A0B;--deep:#111114;--surface:#16161A;--surface2:#1E1E24;--surface3:#26262E;
+  --border:rgba(201,168,76,0.18);--border2:rgba(255,255,255,0.07);
+  --text:#F0EDE8;--text-dim:#8A8578;--silver:#C0C0C8;--silver-light:#E0E0E8;
+  --green:#4CAF6C;--red:#E05252;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--obsidian);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+.wrapper{max-width:1200px;margin:0 auto;padding:40px 24px 80px;}
+
+/* ── NAV ── */
+.site-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid var(--border);background:rgba(10,10,11,0.97);position:sticky;top:0;z-index:100;}
+.site-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);letter-spacing:0.05em;}
+.site-logo span{color:var(--text-dim);font-weight:300;font-size:13px;margin-left:6px;letter-spacing:0.1em;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:12px;color:var(--text-dim);text-decoration:none;letter-spacing:0.08em;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-connect{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:7px 16px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border-radius:4px;cursor:pointer;font-family:'DM Mono',monospace;transition:all 0.2s;}
+.btn-connect:hover{background:var(--gold);color:var(--obsidian);}
+.btn-app{background:var(--gold);border:none;color:var(--obsidian);padding:7px 16px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border-radius:4px;cursor:pointer;font-family:'DM Mono',monospace;font-weight:500;}
+
+/* ── HERO ── */
+.site-hero{padding:60px 32px 40px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,0.07) 0%,transparent 65%);}
+.hero-tag{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);font-family:'DM Mono',monospace;margin-bottom:14px;}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;line-height:1.1;color:var(--text);margin-bottom:10px;}
+.hero-h1 em{color:var(--gold);font-style:normal;font-weight:600;}
+.hero-sub{font-size:14px;color:var(--text-dim);letter-spacing:0.04em;margin-bottom:32px;}
+
+/* ── LIVE ORACLE TICKER ── */
+.oracle-bar{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 24px;display:flex;gap:40px;align-items:center;margin:0 32px 32px;flex-wrap:wrap;}
+.oracle-item{display:flex;align-items:center;gap:12px;}
+.oracle-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.oracle-metal{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.oracle-price{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--gold);}
+.oracle-price.silver{color:var(--silver-light);}
+.oracle-gram{font-size:10px;color:var(--text-dim);margin-left:4px;}
+.oracle-change{font-size:11px;color:var(--green);font-family:'DM Mono',monospace;}
+.oracle-meta{margin-left:auto;font-size:10px;color:var(--text-dim);font-family:'DM Mono',monospace;text-align:right;}
+.oracle-count{font-size:18px;font-family:'Cormorant Garamond',serif;color:var(--gold);}
+
+/* ── PRICE + BUY ── */
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 32px 24px;}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;position:relative;overflow:hidden;}
+.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.price-card.silver::before{background:linear-gradient(90deg,transparent,var(--silver),transparent);}
+.price-metal{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;margin-bottom:6px;}
+.price-value{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:var(--gold);line-height:1;}
+.price-card.silver .price-value{color:var(--silver-light);}
+.price-gram{font-size:11px;color:var(--text-dim);margin-top:4px;}
+.price-change{font-size:11px;color:var(--green);font-family:'DM Mono',monospace;float:right;margin-top:-32px;}
+
+/* Buy panel */
+.buy-panel{margin:0 32px 32px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.buy-tabs{display:flex;border-bottom:1px solid var(--border);}
+.buy-tab{flex:1;padding:12px;text-align:center;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-dim);cursor:pointer;font-family:'DM Mono',monospace;transition:all 0.2s;}
+.buy-tab.active{color:var(--gold);background:rgba(201,168,76,0.07);border-bottom:2px solid var(--gold);}
+.buy-body{padding:20px;}
+.input-label{font-size:10px;color:var(--text-dim);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;font-family:'DM Mono',monospace;}
+.input-row{display:flex;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;overflow:hidden;margin-bottom:14px;}
+.input-field{flex:1;background:transparent;border:none;padding:12px 14px;font-family:'DM Mono',monospace;font-size:18px;color:var(--text);outline:none;}
+.input-unit{padding:12px 14px;font-size:12px;color:var(--text-dim);font-family:'DM Mono',monospace;border-left:1px solid var(--border2);display:flex;align-items:center;}
+.you-receive{background:var(--surface2);border-radius:8px;padding:12px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;}
+.receive-label{font-size:11px;color:var(--text-dim);letter-spacing:0.08em;}
+.receive-value{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:600;}
+.btn-buy{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:8px;color:var(--obsidian);font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s;}
+.btn-buy:hover{opacity:0.9;}
+
+/* ── SUPPLIER PORTAL ── */
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:40px 32px;}
+.section-head{padding:0 32px 24px;display:flex;align-items:flex-end;justify-content:space-between;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--text);}
+.section-title em{color:var(--gold);font-style:normal;}
+.section-sub{font-size:12px;color:var(--text-dim);margin-top:6px;max-width:500px;line-height:1.6;}
+.section-badge{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);border:1px solid rgba(76,175,108,0.3);padding:4px 12px;border-radius:4px;}
+
+/* Supplier tabs */
+.supplier-tabs{display:flex;gap:8px;padding:0 32px 20px;}
+.stab{padding:8px 20px;font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.12em;text-transform:uppercase;border-radius:4px;cursor:pointer;border:1px solid var(--border2);color:var(--text-dim);background:transparent;transition:all 0.2s;}
+.stab.active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.07);}
+
+/* Live suppliers table */
+.suppliers-table{margin:0 32px 24px;border:1px solid var(--border2);border-radius:12px;overflow:hidden;}
+.st-head{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1.2fr;padding:12px 20px;background:var(--surface2);border-bottom:1px solid var(--border2);}
+.st-head-cell{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.st-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1.2fr;padding:14px 20px;border-bottom:1px solid var(--border2);align-items:center;transition:background 0.2s;}
+.st-row:last-child{border-bottom:none;}
+.st-row:hover{background:var(--surface2);}
+.st-supplier{display:flex;align-items:center;gap:10px;}
+.st-avatar{width:32px;height:32px;border-radius:50%;background:var(--surface3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.st-name{font-size:13px;font-weight:500;}
+.st-country{font-size:10px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.st-cell{font-size:13px;font-family:'DM Mono',monospace;}
+.st-price{color:var(--gold);}
+.st-price.silver-price{color:var(--silver-light);}
+.st-status{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.1em;padding:3px 10px;border-radius:3px;}
+.st-status.verified{background:rgba(76,175,108,0.12);color:var(--green);border:1px solid rgba(76,175,108,0.25);}
+.st-status.pending{background:rgba(201,168,76,0.1);color:var(--gold);border:1px solid rgba(201,168,76,0.2);}
+.st-orders{font-size:12px;color:var(--text-dim);}
+.oracle-winner{background:rgba(76,175,108,0.05);border-left:2px solid var(--green);}
+.oracle-tag{font-size:9px;font-family:'DM Mono',monospace;letter-spacing:0.1em;background:rgba(76,175,108,0.15);color:var(--green);padding:2px 7px;border-radius:3px;margin-left:6px;}
+
+/* Oracle logic panel */
+.oracle-logic{margin:0 32px 32px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.oracle-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;}
+.oracle-card-title{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;margin-bottom:12px;}
+.oracle-layer{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border2);}
+.oracle-layer:last-child{border-bottom:none;}
+.layer-num{width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--obsidian);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.layer-num.s2{background:var(--surface3);color:var(--silver);}
+.layer-text{font-size:12px;color:var(--text);}
+.layer-sub{font-size:10px;color:var(--text-dim);}
+.margin-display{display:flex;align-items:center;justify-content:space-between;padding:10px 0;}
+.margin-label{font-size:11px;color:var(--text-dim);}
+.margin-value{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--gold);}
+
+/* Price windows */
+.price-windows{margin:0 32px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.pw-card{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:14px 16px;text-align:center;}
+.pw-time{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:0.15em;color:var(--text-dim);margin-bottom:6px;}
+.pw-active{width:8px;height:8px;border-radius:50%;background:var(--green);margin:0 auto 6px;animation:pulse 2s infinite;}
+.pw-inactive{width:8px;height:8px;border-radius:50%;background:var(--surface3);margin:0 auto 6px;}
+.pw-label{font-size:11px;color:var(--text);}
+
+/* Supplier Registration Form */
+.reg-form-wrap{margin:0 32px 32px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.reg-form-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.reg-form-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--text);}
+.reg-form-body{padding:24px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.form-input{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color 0.2s;}
+.form-input:focus{border-color:var(--gold);}
+.form-select{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;cursor:pointer;}
+.price-inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.price-input-wrap{position:relative;}
+.price-input-prefix{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-family:'DM Mono',monospace;font-size:12px;color:var(--text-dim);}
+.price-input-field{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:11px 14px 11px 28px;font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);outline:none;}
+.price-time-label{font-size:10px;color:var(--text-dim);font-family:'DM Mono',monospace;margin-top:4px;text-align:center;}
+.form-check{display:flex;align-items:flex-start;gap:10px;padding:12px 0;}
+.form-check input{margin-top:2px;accent-color:var(--gold);flex-shrink:0;}
+.form-check-label{font-size:12px;color:var(--text-dim);line-height:1.5;}
+.btn-submit{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:8px;color:var(--obsidian);font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;margin-top:8px;}
+.form-success{display:none;text-align:center;padding:32px;background:rgba(76,175,108,0.06);border:1px solid rgba(76,175,108,0.2);border-radius:8px;margin-top:16px;}
+.form-success-icon{font-size:40px;margin-bottom:12px;}
+.form-success-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--green);margin-bottom:8px;}
+.form-success-text{font-size:13px;color:var(--text-dim);line-height:1.6;}
+
+/* Waitlist counter */
+.waitlist-bar{margin:0 32px 12px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;}
+.wl-left{display:flex;align-items:center;gap:10px;}
+.wl-icon{font-size:18px;}
+.wl-text{font-size:12px;color:var(--text-dim);}
+.wl-count{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);}
+.wl-right{font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+
+/* ── WRISTBAND PREORDER ── */
+.preorder-hero{margin:0 32px;background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:16px;padding:36px;position:relative;overflow:hidden;margin-bottom:24px;}
+.preorder-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(201,168,76,0.08),transparent);border-radius:50%;}
+.preorder-tag{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);font-family:'DM Mono',monospace;margin-bottom:12px;}
+.preorder-h{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--text);margin-bottom:8px;line-height:1.1;}
+.preorder-h em{color:var(--gold);font-style:normal;}
+.preorder-sub{font-size:13px;color:var(--text-dim);line-height:1.6;margin-bottom:24px;max-width:560px;}
+.preorder-benefits{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px;}
+.pb-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);}
+.pb-icon{color:var(--gold);}
+.preorder-price-note{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:14px 18px;display:inline-flex;align-items:center;gap:16px;}
+.ppn-label{font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.ppn-value{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);font-weight:600;}
+.ppn-note{font-size:11px;color:var(--text-dim);}
+
+/* Preorder form */
+.preorder-form-wrap{margin:0 32px 32px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start;}
+.po-form-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.po-form-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.po-form-icon{font-size:20px;}
+.po-form-title{font-size:16px;font-weight:500;}
+.po-form-body{padding:22px;}
+.po-requirement{background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.15);border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-dim);}
+.po-req-icon{font-size:16px;flex-shrink:0;}
+.po-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.po-stat{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:14px;text-align:center;}
+.po-stat-value{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--gold);}
+.po-stat-label{font-size:10px;color:var(--text-dim);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-top:4px;}
+.po-timeline{margin-top:16px;}
+.po-tl-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border2);}
+.po-tl-item:last-child{border-bottom:none;}
+.po-tl-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px;}
+.po-tl-dot.future{background:var(--surface3);}
+.po-tl-text{font-size:12px;color:var(--text);}
+.po-tl-sub{font-size:10px;color:var(--text-dim);margin-top:2px;}
+
+/* ── LOCKED BANNER ── */
+.locked-banner{margin:0 32px 24px;background:var(--surface2);border:1px dashed rgba(201,168,76,0.3);border-radius:8px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.locked-left{display:flex;align-items:center;gap:12px;}
+.locked-text strong{color:var(--gold);display:block;font-size:13px;margin-bottom:2px;}
+.locked-text{font-size:12px;color:var(--text-dim);}
+.btn-unlock{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:6px 14px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;border-radius:4px;cursor:pointer;font-family:'DM Mono',monospace;white-space:nowrap;}
+
+/* ── COMPARISON TABLE ── */
+.compare-section{padding:40px 32px 0;}
+.compare-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--text);text-align:center;margin-bottom:6px;}
+.compare-title em{color:var(--gold);font-style:normal;}
+.compare-sub{font-size:12px;color:var(--text-dim);text-align:center;margin-bottom:28px;letter-spacing:0.05em;}
+.compare-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;border:1px solid var(--border2);border-radius:12px;overflow:hidden;}
+.compare-col-head{padding:14px 20px;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-family:'DM Mono',monospace;border-bottom:1px solid var(--border2);background:var(--surface);}
+.compare-col-head.gold-head{color:var(--gold);}
+.compare-col-head.silver-head{color:var(--silver);}
+.compare-cell{padding:11px 20px;font-size:12px;border-bottom:1px solid var(--border2);border-right:1px solid var(--border2);display:flex;align-items:center;gap:8px;}
+.compare-cell:last-child{border-right:none;}
+.compare-cell.feature-name-cell{color:var(--text-dim);}
+.check{color:var(--green);font-size:13px;}
+.cross{color:#444;font-size:13px;}
+
+/* ── FUTURE FEATURES ── */
+.future-section{padding:40px 32px 0;}
+.future-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--text);margin-bottom:6px;text-align:center;}
+.future-title em{color:var(--gold);font-style:normal;}
+.future-sub{font-size:12px;color:var(--text-dim);text-align:center;margin-bottom:24px;}
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.future-card{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:18px;position:relative;overflow:hidden;}
+.future-card::after{content:'COMING SOON';position:absolute;top:10px;right:-20px;background:var(--surface3);color:var(--text-dim);font-size:8px;font-family:'DM Mono',monospace;letter-spacing:0.15em;padding:3px 28px;transform:rotate(35deg);}
+.future-icon{font-size:22px;margin-bottom:10px;}
+.future-name{font-size:13px;font-weight:500;margin-bottom:4px;}
+.future-desc{font-size:11px;color:var(--text-dim);line-height:1.5;}
+.future-phase{font-size:10px;font-family:'DM Mono',monospace;color:var(--gold);margin-top:8px;}
+
+/* ── FOOTER ── */
+.site-footer{padding:28px 32px 16px;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;margin-top:60px;flex-wrap:wrap;gap:16px;}
+.footer-powered{font-size:11px;color:var(--text-dim);font-family:'DM Mono',monospace;}
+.footer-powered span{color:var(--gold);}
+.footer-links{display:flex;gap:20px;}
+.footer-link{font-size:11px;color:var(--text-dim);text-decoration:none;}
+.footer-contact{font-size:11px;color:var(--gold);font-family:'DM Mono',monospace;}
+
+@media(max-width:900px){
+  .price-row,.form-grid,.oracle-logic,.preorder-form-wrap,.future-grid{grid-template-columns:1fr;}
+  .price-windows{grid-template-columns:1fr;}
+  .compare-grid{grid-template-columns:1fr 1fr 1fr;}
+  .preorder-benefits{flex-direction:column;}
+  .po-stats{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+
+/* ── SUBSCRIBER GATE ── */
+.sub-gate{margin:0 32px 24px;background:var(--surface);border:1px solid rgba(201,168,76,0.3);border-radius:12px;padding:28px 32px;text-align:center;position:relative;overflow:hidden;}
+.sub-gate::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.sub-gate-icon{font-size:32px;margin-bottom:12px;}
+.sub-gate-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text);margin-bottom:6px;}
+.sub-gate-sub{font-size:12px;color:var(--text-dim);margin-bottom:20px;line-height:1.6;}
+.btn-sub-verify{background:var(--gold);border:none;color:var(--obsidian);padding:12px 28px;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;border-radius:6px;cursor:pointer;font-family:'DM Mono',monospace;font-weight:500;transition:opacity .2s;}
+.btn-sub-verify:hover{opacity:.85;}
+.sub-verified-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(76,175,108,0.1);border:1px solid rgba(76,175,108,0.3);border-radius:6px;padding:8px 16px;font-size:12px;color:var(--green);font-family:'DM Mono',monospace;margin-bottom:16px;}
+.form-gated{display:none;}
+.form-gated.unlocked{display:block;}
+
+/* ── VERIFICATION MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px 32px;max-width:440px;width:90%;position:relative;}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text-dim);font-size:20px;cursor:pointer;line-height:1;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--text);margin-bottom:6px;}
+.modal-sub{font-size:12px;color:var(--text-dim);margin-bottom:24px;line-height:1.6;}
+.modal-step{display:none;}
+.modal-step.active{display:block;}
+.modal-input{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:12px 14px;font-family:'DM Mono',monospace;font-size:15px;color:var(--text);outline:none;margin-bottom:14px;transition:border-color .2s;}
+.modal-input:focus{border-color:var(--gold);}
+.modal-code-hint{font-size:11px;color:var(--text-dim);margin-bottom:16px;font-family:'DM Mono',monospace;}
+.modal-code-hint span{color:var(--gold);}
+.btn-modal-primary{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold-dim),var(--gold));border:none;border-radius:7px;color:var(--obsidian);font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;margin-bottom:10px;transition:opacity .2s;}
+.btn-modal-primary:hover{opacity:.9;}
+.btn-modal-secondary{width:100%;padding:10px;background:transparent;border:1px solid var(--border2);border-radius:7px;color:var(--text-dim);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer;}
+.modal-error{font-size:12px;color:var(--red);margin-bottom:12px;font-family:'DM Mono',monospace;display:none;}
+.modal-success-icon{font-size:48px;text-align:center;margin-bottom:14px;}
+.modal-success-text{font-size:13px;color:var(--text-dim);text-align:center;line-height:1.7;}
+.nav-sub-status{font-size:11px;font-family:'DM Mono',monospace;color:var(--text-dim);padding:4px 10px;border:1px solid var(--border2);border-radius:4px;cursor:pointer;}
+.nav-sub-status.verified{color:var(--green);border-color:rgba(76,175,108,0.3);}
+[hidden]{display:none!important}
+.stage-note{margin:16px 32px 0;padding:12px 18px;border:1px solid rgba(201,168,76,.45);border-radius:8px;background:rgba(201,168,76,.08);font-size:13px;line-height:1.6;color:var(--text)}
+.sup-empty{padding:26px 20px;text-align:center;font-size:14px;line-height:1.7;color:var(--text)}
+.form-msg{margin-top:12px;font-size:13px;line-height:1.6;color:var(--gold-light);min-height:1.2em}.form-msg.bad{color:#ff8a8a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+@media(max-width:640px){.stage-note{margin:12px 16px 0}#supplier-list .st-row{grid-template-columns:1fr 1fr;row-gap:8px}#supplier-list .st-head{display:none}.oracle-logic{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+.coin{width:56px;height:56px;float:right;margin-left:12px}
+.addr{font-family:'DM Mono',monospace;font-size:12px;overflow-wrap:anywhere;color:var(--gold)}
+
+.k{max-width:760px}.bar{height:34px;border-radius:17px;background:var(--surface3);overflow:hidden;margin:14px 0 8px}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .8s}.bar.s i{background:var(--silver)}
+.nums{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.nums div{flex:1 1 140px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--text-dim)}.nums b{display:block;font-size:26px;font-weight:500;color:var(--text)}
+.pick{display:grid;gap:10px;margin:16px 0}.pick label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;font-size:16px;line-height:1.45}.pick label:has(input:checked){border-color:var(--gold)}.pick input,.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#C9A84C}.pick small{color:var(--text-dim);font-size:14px}
+.ck{display:flex;gap:12px;font-size:15px;line-height:1.5;margin:12px 0}.big{width:100%;font:500 19px 'DM Sans',sans-serif;padding:18px;border:0;border-radius:12px;background:var(--gold);color:#17120a;cursor:pointer;margin-top:10px}.big:disabled{background:var(--surface3);color:var(--text-dim);cursor:default}.big.line{background:none;border:1px solid var(--gold);color:var(--gold)}
+.p{font-size:16px;line-height:1.6;color:#cfcabf;margin:8px 0}.msg{min-height:1.6em;font-size:16px;margin-top:12px}.t{display:flex;gap:10px;margin:18px 0}.t button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);font:16px 'DM Sans',sans-serif;cursor:pointer}.t button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+h2{font:600 26px 'Cormorant Garamond',serif;margin:34px 0 10px}.box{border:1px solid var(--border);border-radius:14px;padding:20px;background:var(--surface)}input[type=number]{width:120px;font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text)}</style></head><body>
+<nav class="site-nav"><div class="site-logo">GaiaSpeak</div></nav>
+<div class="wrapper k">
+<div class="hero-h1" style="margin-top:10px">One <em>kilogram</em>,<br>filled together</div>
+<p class="p">Everybody orders grams and gets the tokens at once. When there are enough for one kilogram, we buy the metal that stands behind them. Keep the token, or ask for the metal.</p>
+<div class="t" role="group" aria-label="Metal"><button id="tS" aria-pressed="true">Silver, GSS</button><button id="tG" aria-pressed="false">Gold, GSG</button></div>
+<div class="box"><div class="p" id="st" aria-live="polite">Loading…</div><div class="bar s" id="bar"><i></i></div>
+<div class="nums"><div><b id="g">–</b>grams ordered</div><div><b id="left">–</b>grams still missing</div><div><b id="pe">–</b>people</div><div><b id="mp">–</b>want the metal in hand</div></div></div>
+<div id="gate" class="p" hidden></div>
+<div id="buy" hidden><h2>Order your grams</h2><div class="box">
+<label class="p" for="n">How many whole grams?</label> <input type="number" id="n" min="1" step="1" value="10"> <span class="p" id="cost"></span>
+<div class="pick"><label><input type="radio" name="w" value="0" checked><span>I keep the token<br><small>It comes to your wallet at once and stays for as long as you like.</small></span></label><label><input type="radio" name="w" value="1"><span>I want the metal in my hand<br><small>Making the 1 gram pieces and the post are paid separately, when you ask for it. The amount is shown before you agree.</small></span></label></div>
+<label class="ck"><input type="checkbox" id="c1"><span>I am not in, and do not live in, the United Kingdom or the European Economic Area.</span></label>
+<label class="ck"><input type="checkbox" id="c2"><span>I have read what happens to my money, below. I know that my order is final, and that there is no metal behind my tokens until the kilogram is full and bought.</span></label>
+<button class="big" id="go">Connect wallet</button><div class="msg" id="msg" role="status"></div></div></div>
+<div id="mine" hidden><h2>Your order</h2><div class="box"><div class="p" id="my"></div><button class="big line" id="sw"></button><button class="big" id="bk" hidden>Give back the tokens and get my money</button></div></div>
+<h2>What happens to your money</h2><div class="box">
+<p class="p"><b>When you order:</b> your tokens come to your wallet at once. Your USDC (digital dollars) waits in the contract, and we cannot take it, not even our 5 percent. There is no metal behind the tokens yet: until then they stand on the money that is locked.</p>
+<p class="p"><b>An order is final.</b> You cannot change your mind after you confirm it. You get back everything you paid, by giving back the tokens, only if:</p>
+<ul class="p" style="padding-left:22px"><li>the kilogram is not full 90 days after its first order,</li><li>it is full, and nobody starts to buy the metal for 14 days,</li><li>we cancel it, for example because the metal price rose too much or the dealer failed.</li></ul>
+<p class="p"><b>If you sell or send your tokens to somebody,</b> you need them back to get your money. The person who received them cannot ask for it.</p>
+<p class="p"><b>When it is full:</b> the money goes out once, to buy the metal. From that moment money back is not guaranteed: you rely on us and on the metal dealer.</p>
+<p class="p"><b>When the metal is recorded:</b> the proof is public for 48 hours before it counts. Only then do we get our 5 percent.</p>
+<p class="p"><b>To receive the metal:</b> requests are collected to 1 kg again before they are sent. This may take a long time. It opens when a maker is signed. Making the pieces and the post are paid separately.</p>
+<p class="p">The price of gold and silver can fall, and nobody promises that you can sell the tokens. No outside firm has audited these contracts.</p></div>
+<p class="p" style="font-size:14px;margin-top:28px">This page is directed only at persons outside the United Kingdom and the European Economic Area. Persons there must not act on it. GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, Wyoming, USA · info@gaiaspeakecosystem.com · <a href="legal.html" style="color:var(--gold)">Terms and privacy</a></p>
+</div><script>
+const KILO={S:'',G:''},USDC='0x3c499c542cef5e3811e1192ce70d8cc03d5c3359',RPC=['https://polygon-bor-rpc.publicnode.com','https://polygon.drpc.org'],COUNTRY='https://gaia-country.akashaasgi.workers.dev';
+const $=i=>document.getElementById(i),h=(x,n=64)=>BigInt(x).toString(16).padStart(n,'0'),ad=a=>a.slice(2).toLowerCase().padStart(64,'0'),W=(r,i)=>BigInt('0x'+r.slice(2+i*64,66+i*64)),usd=v=>'$'+(Number(v)/1e6).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let m='S',acc=null,st=null,isOpen=false,price=0n,mine=null,mineRound=0n,allowed=null,busy=false,pay=0n;
+async function rpc(q,p){let e;for(const u of RPC)try{const r=await(await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:q,params:p})})).json();if(r.error)throw Error(r.error.message);return r.result}catch(x){e=x}throw e}
+const call=(to,d)=>rpc('eth_call',[{to,data:d},'latest']);
+const say=t=>$('msg').textContent=t;
+async function country(){try{const r=await(await fetch(COUNTRY)).json();allowed=r.allowed===true}catch(e){allowed=false}}
+async function look(){
+ const K=KILO[m];$('bar').className='bar'+(m==='S'?' s':'');
+ if(!K){st=null;$('st').textContent='The counter starts when the first kilogram opens. Nothing can be ordered yet.';for(const i of ['g','left','pe','mp'])$(i).textContent='0';$('left').textContent='999';$('bar').firstElementChild.style.width='0';$('buy').hidden=$('mine').hidden=$('gate').hidden=true;return}
+ const r=await call(K,'0x200d2ed2');st={n:W(r,0),s:Number(W(r,1)),g:W(r,2),t:W(r,3),pe:W(r,4),mg:W(r,5),mp:W(r,6),late:W(r,7)>0n,dl:Number(W(r,8)),bad:W(r,9)>0n};isOpen=W(await call(K,'0xfcfff16f'),0)>0n;
+ $('g').textContent=st.g;$('left').textContent=st.t-st.g;$('pe').textContent=st.pe;$('mp').textContent=st.mp+' ('+st.mg+' g)';$('bar').firstElementChild.style.width=Number(st.g*1000n/st.t)/10+'%';
+ $('st').textContent='Kilogram number '+(st.n+1n)+': '+(st.s===0?(st.bad?'not full in time. Everybody can get the money back.':(isOpen?'filling now.':'orders are closed at the moment.')+(st.dl?' It must be full by '+new Date(st.dl*1000).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.':'')):st.s===1?'full. The metal is being ordered next.':st.late?'the metal is late. More than 60 days have passed.':'full and paid. We are buying the metal.');
+ const can=isOpen&&st.s===0&&!st.bad;$('gate').hidden=!(can&&allowed===false);$('gate').textContent='Orders are not available from the United Kingdom and the European Economic Area, or when we cannot see which country you are in.';$('buy').hidden=!(can&&allowed);
+ await quote();
+ mine=null;if(acc)for(let n=st.n;n>=0n&&n>st.n-12n;n--){const o=await call(K,'0x6caddb04'+h(n)+ad(acc));if(W(o,0)>0n){mine={g:W(o,0),w:W(o,1)>0n,p:W(o,2)};mineRound=n;break}}
+ $('mine').hidden=!mine;if(mine){const s=Number(W(await call(K,'0x8c65c81f'+h(mineRound)),0)),can=s===4||(mineRound===st.n&&st.bad);$('my').textContent=mine.g+' g, paid '+usd(mine.p)+'. '+(can?'This kilogram did not happen. Your money is waiting for you.':s===3?'The metal for it is recorded.':mine.w?'You want the metal in your hand.':'You keep the token.');$('sw').textContent=mine.w?'Change: I keep the token':'Change: I want the metal in my hand';$('sw').hidden=s>2||can;$('bk').hidden=!can}
+ label()}
+async function quote(){const n=parseInt($('n').value);pay=0n;$('cost').textContent='';if(!st||$('buy').hidden||!(n>0))return;try{pay=W(await call(KILO[m],'0x9097548d'+h(n)),0);$('cost').textContent=usd(pay)+' now, our 5 percent included'}catch(e){$('cost').textContent='The price is not fresh at the moment. Please try again soon.'}}
+function label(){const n=parseInt($('n').value);$('go').textContent=acc?'Order '+(n>0?n+' g':''):'Connect wallet';$('go').disabled=busy||(!!acc&&!($('c1').checked&&$('c2').checked&&n>0&&pay>0n&&BigInt(n)<=st.t-st.g))}
+async function send(to,data){const t=await ethereum.request({method:'eth_sendTransaction',params:[{from:acc,to,data}]});say('Sent. Waiting for Polygon…');for(let i=0;i<90;i++){const r=await rpc('eth_getTransactionReceipt',[t]).catch(()=>null);if(r){if(r.status!=='0x1')throw Error('The network refused it. Nothing was taken, except the small network fee.');return}await new Promise(z=>setTimeout(z,2500))}throw Error('Still waiting. Look again in a few minutes.')}
+async function connect(){if(!window.ethereum)throw Error('You need a wallet such as MetaMask in this browser.');acc=(await ethereum.request({method:'eth_requestAccounts'}))[0];if(await ethereum.request({method:'eth_chainId'})!=='0x89')await ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x89'}]})}
+const act=f=>async()=>{if(busy)return;busy=true;label();try{await f()}catch(e){say(e.code===4001?'You said no in the wallet. Nothing was sent.':(e.message||String(e)).slice(0,180))}busy=false;await look().catch(()=>say('The network does not answer. Please try again.'))};
+$('go').onclick=act(async()=>{if(!acc){await connect();say('');return}const n=parseInt($('n').value),K=KILO[m],want=document.querySelector('[name=w]:checked').value,max=pay*101n/100n;
+ if(W(await call(USDC,'0x70a08231'+ad(acc)),0)<pay)throw Error('There is not enough USDC in this wallet.');
+ if(W(await call(USDC,'0xdd62ed3e'+ad(acc)+ad(K)),0)<max){say('Step 1 of 2: your wallet asks to allow at most '+usd(max)+' USDC for this order.');await send(USDC,'0x095ea7b3'+ad(K)+h(max))}
+ say('Step 2 of 2: confirm the order. If the price moves more than 1 percent, nothing happens.');await send(K,'0x3aa47297'+h(n)+h(max)+h(want));say('Done. Your order is below.')});
+$('sw').onclick=act(async()=>{await send(KILO[m],'0x4cde9b3f'+h(mineRound)+h(mine.w?0:1));say('')});
+$('bk').onclick=act(async()=>{const have=W(await call(await token(),'0x70a08231'+ad(acc)),0)/10n**18n,n=have<mine.g?have:mine.g;if(n===0n)throw Error('The tokens are not in this wallet. They have to come back first.');await send(KILO[m],'0x6a9fa846'+h(mineRound)+h(n));say('Your money is back in your wallet.')});
+const token=async()=>'0x'+(await call(KILO[m],'0xfc0c546a')).slice(-40);
+for(const i of ['c1','c2'])$(i).onchange=label;$('n').oninput=()=>quote().then(label);
+for(const x of ['S','G'])$('t'+x).onclick=()=>{m=x;$('tS').setAttribute('aria-pressed',x==='S');$('tG').setAttribute('aria-pressed',x==='G');look().catch(()=>$('st').textContent='The network does not answer.')};
+(async()=>{await country();await look().catch(()=>$('st').textContent='The network does not answer.');setInterval(()=>{if(!busy)look().catch(()=>{})},30000)})();
+</script></body></html>
