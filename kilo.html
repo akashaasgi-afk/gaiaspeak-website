@@ -1,5 +1,17 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>The kilogram · GaiaSpeak</title><meta name="robots" content="noindex">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>The kilogram · GaiaSpeak</title>
+<link rel="icon" type="image/svg+xml" href="gsg.svg">
+<link rel="apple-touch-icon" href="gsg.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GaiaSpeak">
+<meta property="og:title" content="One kilogram, filled together">
+<meta property="og:description" content="Not open for orders yet. Directed only at persons outside the UK and the EEA.">
+<meta property="og:url" content="https://gold.gaiaspeakecosystem.com/kilo.html">
+<meta property="og:image" content="https://gold.gaiaspeakecosystem.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -324,7 +336,7 @@ h2{font:600 26px 'Cormorant Garamond',serif;margin:34px 0 10px}.box{border:1px s
 <p class="p">The price of gold and silver can fall, and nobody promises that you can sell the tokens. No outside firm has audited these contracts.</p></div>
 <p class="p" style="font-size:14px;margin-top:28px">This page is directed only at persons outside the United Kingdom and the European Economic Area. Persons there must not act on it. GaiaSpeak Ecosystem LLC, 30 N Gould St, Sheridan, Wyoming, USA · info@gaiaspeakecosystem.com · <a href="legal.html" style="color:var(--gold)">Terms and privacy</a></p>
 </div><script>
-const KILO={S:'',G:''},USDC='0x3c499c542cef5e3811e1192ce70d8cc03d5c3359',RPC=['https://polygon-bor-rpc.publicnode.com','https://polygon.drpc.org'],COUNTRY='https://gaia-country.akashaasgi.workers.dev';
+const KILO={S:'0x46366Fb49407e6DF141D7Ce9A5572FF805126D3d',G:'0x1e5Cb2C09123Efa8668639a41736095Be866E234'},USDC='0x3c499c542cef5e3811e1192ce70d8cc03d5c3359',RPC=['https://polygon-bor-rpc.publicnode.com','https://polygon.drpc.org'],COUNTRY='https://gaia-country.akashaasgi.workers.dev';
 const $=i=>document.getElementById(i),h=(x,n=64)=>BigInt(x).toString(16).padStart(n,'0'),ad=a=>a.slice(2).toLowerCase().padStart(64,'0'),W=(r,i)=>BigInt('0x'+r.slice(2+i*64,66+i*64)),usd=v=>'$'+(Number(v)/1e6).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 let m='S',acc=null,st=null,isOpen=false,price=0n,mine=null,mineRound=0n,allowed=null,busy=false,pay=0n;
 async function rpc(q,p){let e;for(const u of RPC)try{const r=await(await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:q,params:p})})).json();if(r.error)throw Error(r.error.message);return r.result}catch(x){e=x}throw e}
@@ -336,7 +348,7 @@ async function look(){
  if(!K){st=null;$('st').textContent='The counter starts when the first kilogram opens. Nothing can be ordered yet.';for(const i of ['g','left','pe','mp'])$(i).textContent='0';$('left').textContent='999';$('bar').firstElementChild.style.width='0';$('buy').hidden=$('mine').hidden=$('gate').hidden=true;return}
  const r=await call(K,'0x200d2ed2');st={n:W(r,0),s:Number(W(r,1)),g:W(r,2),t:W(r,3),pe:W(r,4),mg:W(r,5),mp:W(r,6),late:W(r,7)>0n,dl:Number(W(r,8)),bad:W(r,9)>0n};isOpen=W(await call(K,'0xfcfff16f'),0)>0n;
  $('g').textContent=st.g;$('left').textContent=st.t-st.g;$('pe').textContent=st.pe;$('mp').textContent=st.mp+' ('+st.mg+' g)';$('bar').firstElementChild.style.width=Number(st.g*1000n/st.t)/10+'%';
- $('st').textContent='Kilogram number '+(st.n+1n)+': '+(st.s===0?(st.bad?'not full in time. Everybody can get the money back.':(isOpen?'filling now.':'orders are closed at the moment.')+(st.dl?' It must be full by '+new Date(st.dl*1000).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.':'')):st.s===1?'full. The metal is being ordered next.':st.late?'the metal is late. More than 60 days have passed.':'full and paid. We are buying the metal.');
+ $('st').textContent='Kilogram number '+(st.n+1n)+': '+(st.s===0?(st.bad?'not full in time. Everybody can get the money back.':(isOpen?'filling now.':'not open for orders yet.')+(st.dl?' It must be full by '+new Date(st.dl*1000).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.':'')):st.s===1?'full. The metal is being ordered next.':st.late?'the metal is late. More than 60 days have passed.':'full and paid. We are buying the metal.');
  const can=isOpen&&st.s===0&&!st.bad;$('gate').hidden=!(can&&allowed===false);$('gate').textContent='Orders are not available from the United Kingdom and the European Economic Area, or when we cannot see which country you are in.';$('buy').hidden=!(can&&allowed);
  await quote();
  mine=null;if(acc)for(let n=st.n;n>=0n&&n>st.n-12n;n--){const o=await call(K,'0x6caddb04'+h(n)+ad(acc));if(W(o,0)>0n){mine={g:W(o,0),w:W(o,1)>0n,p:W(o,2)};mineRound=n;break}}
