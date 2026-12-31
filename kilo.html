@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>The kilogram · GaiaSpeak</title>
-<link rel="icon" type="image/svg+xml" href="gsg.svg">
-<link rel="apple-touch-icon" href="gsg.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GaiaSpeak">
 <meta property="og:title" content="One kilogram, filled together">
 <meta property="og:description" content="Not open for orders yet. Directed only at persons outside the UK and the EEA.">
 <meta property="og:url" content="https://gold.gaiaspeakecosystem.com/kilo.html">
-<meta property="og:image" content="https://gold.gaiaspeakecosystem.com/share.png">
+<meta property="og:image" content="https://gold.gaiaspeakecosystem.com/share2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -310,10 +310,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ck{display:flex;gap:12px;font-size:15px;line-height:1.5;margin:12px 0}.big{width:100%;font:500 19px 'DM Sans',sans-serif;padding:18px;border:0;border-radius:12px;background:var(--gold);color:#17120a;cursor:pointer;margin-top:10px}.big:disabled{background:var(--surface3);color:var(--text-dim);cursor:default}.big.line{background:none;border:1px solid var(--gold);color:var(--gold)}
 .p{font-size:16px;line-height:1.6;color:#cfcabf;margin:8px 0}.msg{min-height:1.6em;font-size:16px;margin-top:12px}.t{display:flex;gap:10px;margin:18px 0}.t button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);font:16px 'DM Sans',sans-serif;cursor:pointer}.t button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 h2{font:600 26px 'Cormorant Garamond',serif;margin:34px 0 10px}.box{border:1px solid var(--border);border-radius:14px;padding:20px;background:var(--surface)}input[type=number]{width:120px;font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text)}</style></head><body>
-<nav class="site-nav"><div class="site-logo">GaiaSpeak</div></nav>
+<nav class="site-nav"><a class="site-logo" href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none"><img src="logo.svg" alt="" width="38" height="38"><span style="all:unset">GaiaSpeak</span></a></nav>
 <div class="wrapper k">
 <div class="hero-h1" style="margin-top:10px">One <em>kilogram</em>,<br>filled together</div>
 <p class="p">Everybody orders grams and gets the tokens at once. When there are enough for one kilogram, we buy the metal that stands behind them. Keep the token, or ask for the metal.</p>
+<div id="clock" style="border:1px solid var(--gold);border-radius:14px;padding:18px 22px;margin:22px 0;text-align:center"><div style="font-size:16px;color:#cfcabf">The new contract unlocks on the blockchain in</div><div id="cd" role="timer" style="font:500 38px 'DM Mono',monospace;color:var(--gold);margin:8px 0;font-variant-numeric:tabular-nums">2 January 2027, 23:33 UTC</div><div style="font-size:15px;color:#cfcabf;line-height:1.5">2 January 2027, 23:33 UTC. Orders open after that, when the last checks are done. We do not promise a date.</div></div>
+<script>(()=>{const t=Date.UTC(2027,0,2,23,33,12),e=document.getElementById('cd'),p=x=>String(x).padStart(2,'0');const f=()=>{const s=Math.floor((t-Date.now())/1000);if(s<=0){e.textContent='Unlocked';e.previousElementSibling.textContent='The 48 hours have passed';clearInterval(i);return}e.textContent=Math.floor(s/3600)+'h '+p(Math.floor(s/60)%60)+'m '+p(s%60)+'s'};const i=setInterval(f,1000);f()})();</script>
 <div class="t" role="group" aria-label="Metal"><button id="tS" aria-pressed="true">Silver, GSS</button><button id="tG" aria-pressed="false">Gold, GSG</button></div>
 <div class="box"><div class="p" id="st" aria-live="polite">Loading…</div><div class="bar s" id="bar"><i></i></div>
 <div class="nums"><div><b id="g">–</b>grams ordered</div><div><b id="left">–</b>grams still missing</div><div><b id="pe">–</b>people</div><div><b id="mp">–</b>want the metal in hand</div></div></div>

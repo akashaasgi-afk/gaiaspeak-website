@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GaiaSpeak Protocol</title>
-<link rel="icon" type="image/svg+xml" href="gsg.svg">
-<link rel="apple-touch-icon" href="gsg.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GaiaSpeak">
 <meta property="og:title" content="GaiaSpeak: one token, one gram">
 <meta property="og:description" content="Gold and silver by the gram, live on Polygon. Not on sale yet.">
 <meta property="og:url" content="https://gold.gaiaspeakecosystem.com/">
-<meta property="og:image" content="https://gold.gaiaspeakecosystem.com/share.png">
+<meta property="og:image" content="https://gold.gaiaspeakecosystem.com/share2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -307,13 +307,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:640px){.stage-note{margin:12px 16px 0}#supplier-list .st-row{grid-template-columns:1fr 1fr;row-gap:8px}#supplier-list .st-head{display:none}.oracle-logic{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
 .coin{width:56px;height:56px;float:right;margin-left:12px}
 .addr{font-family:'DM Mono',monospace;font-size:12px;overflow-wrap:anywhere;color:var(--gold)}
-</style>
+@media(max-width:600px){.site-logo span+span{display:none}}</style>
 </head>
 <body>
 
 <!-- ── NAV ── -->
 <nav class="site-nav">
-  <div class="site-logo">GaiaSpeak <span>PROTOCOL</span></div>
+  <a class="site-logo" href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none"><img src="logo.svg" alt="" width="38" height="38"><span style="all:unset">GaiaSpeak</span> <span>PROTOCOL</span></a>
   <ul class="nav-links">
     <li><a href="#buy">Buy Metals</a></li>
     <li><a href="#suppliers">Suppliers</a></li>
@@ -409,6 +409,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <!-- ── ONE TOKEN, TWO WAYS ── -->
+<div id="clock" style="border:1px solid var(--gold);border-radius:14px;padding:18px 22px;margin:22px 0;text-align:center"><div style="font-size:16px;color:#cfcabf">The new contract unlocks on the blockchain in</div><div id="cd" role="timer" style="font:500 38px 'DM Mono',monospace;color:var(--gold);margin:8px 0;font-variant-numeric:tabular-nums">2 January 2027, 23:33 UTC</div><div style="font-size:15px;color:#cfcabf;line-height:1.5">2 January 2027, 23:33 UTC. Orders open after that, when the last checks are done. We do not promise a date.</div></div>
+<script>(()=>{const t=Date.UTC(2027,0,2,23,33,12),e=document.getElementById('cd'),p=x=>String(x).padStart(2,'0');const f=()=>{const s=Math.floor((t-Date.now())/1000);if(s<=0){e.textContent='Unlocked';e.previousElementSibling.textContent='The 48 hours have passed';clearInterval(i);return}e.textContent=Math.floor(s/3600)+'h '+p(Math.floor(s/60)%60)+'m '+p(s%60)+'s'};const i=setInterval(f,1000);f()})();</script>
 <a href="kilo.html" style="display:block;text-decoration:none;border:1px solid var(--gold);border-radius:14px;padding:20px 24px;margin:24px 0;color:var(--text)"><span style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold)">One kilogram, filled together</span><br><span style="font-size:16px;line-height:1.6;color:#cfcabf">How orders will work: you pay for whole grams and get the tokens at once, the page counts to 1 kg, then the metal is bought. Keep the token or ask for the metal. Not open yet. See the counter →</span></a>
 <div class="section-divider" id="two-ways"></div>
 <div class="section-head"><div>
