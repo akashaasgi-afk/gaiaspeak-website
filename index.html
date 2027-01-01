@@ -705,5 +705,6 @@ $('preorder-form').addEventListener('submit',async e=>{e.preventDefault();say('w
   try{const r=await fetch('https://formspree.io/f/xzebywry',{method:'POST',body:new FormData(e.target),headers:{Accept:'application/json'}});if(!r.ok)throw 0;e.target.reset();say('wb-msg','You are on the list. Nothing to pay.');}catch(x){say('wb-msg','It was not sent. Please write to info@gaiaspeakecosystem.com.',true);}});
 loadPrices();loadRobot();setInterval(loadRobot,300000);setInterval(loadPrices,60000);loadSuppliers();setInterval(loadSuppliers,60000);supplierArea();
 </script>
+<script>/* counts visits: page, source of the link, time zone. No address, no cookie */try{fetch('https://fddjxrbatpgydoyifcmo.supabase.co/functions/v1/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:'gold',e:'open',s:new URLSearchParams(location.search).get('s')||'',z:Intl.DateTimeFormat().resolvedOptions().timeZone}),keepalive:true}).catch(()=>{})}catch(e){}</script>
 </body>
 </html>

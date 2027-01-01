@@ -371,4 +371,5 @@ const token=async()=>'0x'+(await call(KILO[m],'0xfc0c546a')).slice(-40);
 for(const i of ['c1','c2'])$(i).onchange=label;$('n').oninput=()=>quote().then(label);
 for(const x of ['S','G'])$('t'+x).onclick=()=>{m=x;$('tS').setAttribute('aria-pressed',x==='S');$('tG').setAttribute('aria-pressed',x==='G');look().catch(()=>$('st').textContent='The network does not answer.')};
 (async()=>{await country();await look().catch(()=>$('st').textContent='The network does not answer.');setInterval(()=>{if(!busy)look().catch(()=>{})},30000)})();
-</script></body></html>
+</script><script>/* counts visits: page, source of the link, time zone. No address, no cookie */try{fetch('https://fddjxrbatpgydoyifcmo.supabase.co/functions/v1/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:'kilo',e:'open',s:new URLSearchParams(location.search).get('s')||'',z:Intl.DateTimeFormat().resolvedOptions().timeZone}),keepalive:true}).catch(()=>{})}catch(e){}</script>
+</body></html>

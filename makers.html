@@ -366,4 +366,5 @@ $('supplier-form').addEventListener('submit',async e=>{
   btn.disabled=false;
 });
 $('copy-link').addEventListener('click',async()=>{const i=$('private-link');i.select();try{await navigator.clipboard.writeText(i.value);$('copy-link').textContent='Copied';}catch(e){document.execCommand('copy');}});
-</script></body></html>
+</script><script>/* counts visits: page, source of the link, time zone. No address, no cookie */try{fetch('https://fddjxrbatpgydoyifcmo.supabase.co/functions/v1/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({p:'makers',e:'open',s:new URLSearchParams(location.search).get('s')||'',z:Intl.DateTimeFormat().resolvedOptions().timeZone}),keepalive:true}).catch(()=>{})}catch(e){}</script>
+</body></html>
